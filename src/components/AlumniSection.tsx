@@ -17,6 +17,7 @@ const alumniData = (rawAlumniData as AlumniItem[]).filter(
   (a) => a && a.nama && !a.nama.startsWith("Nama alumni ") && a.jurusan !== "[Jurusan]"
 );
 
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
 const PAGE_SIZE = 12;
 
 export function AlumniSection() {
@@ -158,7 +159,7 @@ export function AlumniSection() {
                   {alumni.foto ? (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img
-                      src={alumni.foto}
+                      src={`${basePath}${alumni.foto}`}
                       alt={`Foto ${alumni.nama}`}
                       className="w-full h-full object-cover"
                     />
