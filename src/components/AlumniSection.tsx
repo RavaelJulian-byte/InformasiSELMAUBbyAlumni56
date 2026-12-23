@@ -1,7 +1,21 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import alumniData from "@/data/alumni.json";
+import rawAlumniData from "@/data/alumni.json";
+
+export interface AlumniItem {
+  id?: string | number;
+  nama: string;
+  jurusan: string;
+  fakultas: string;
+  whatsapp?: string;
+  username?: string;
+  foto?: string;
+}
+
+const alumniData = (rawAlumniData as AlumniItem[]).filter(
+  (a) => a && a.nama && !a.nama.startsWith("Nama alumni ") && a.jurusan !== "[Jurusan]"
+);
 
 const PAGE_SIZE = 12;
 
@@ -20,13 +34,32 @@ export function AlumniSection() {
   const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
   const safePage = Math.min(page, totalPages);
   const visible = filtered.slice((safePage - 1) * PAGE_SIZE, safePage * PAGE_SIZE);
+  const count = visible.length;
+
+  const containerClass =
+    count === 1
+      ? "flex justify-center"
+      : count === 2
+        ? "flex flex-wrap justify-center gap-5 sm:gap-6"
+        : count > 2 && count <= 5
+          ? "flex flex-wrap justify-center gap-4"
+          : "grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3.5 sm:gap-4";
+
+  const cardSizeClass =
+    count === 1
+      ? "w-full max-w-[290px] sm:max-w-[330px] p-4 sm:p-5"
+      : count === 2
+        ? "w-[calc(50%-0.65rem)] sm:w-[235px] md:w-[255px] p-3 sm:p-4"
+        : count > 2 && count <= 5
+          ? "w-[calc(50%-0.5rem)] sm:w-[195px] md:w-[205px] p-3"
+          : "p-2.5 sm:p-3";
 
   return (
     <section
       aria-labelledby="alumni-heading"
       className="relative bg-[#eef5fb] border-y-2 border-navy py-12 px-4 sm:px-6 md:px-10 overflow-hidden"
     >
-      {/* Decorative stickers on md+ */}
+      {/* Decorative stickers on lg+ */}
       <svg
         aria-hidden="true"
         viewBox="0 0 48 48"
@@ -55,7 +88,12 @@ export function AlumniSection() {
         viewBox="0 0 44 48"
         className="hidden lg:block w-10 absolute bottom-28 left-4 -rotate-12 pointer-events-none"
       >
-        <path d="M22 12 C12 10, 6 18, 8 29 C10 40, 17 44, 22 42 C27 44, 34 40, 36 29 C38 18, 32 10, 22 12 Z" fill="#7ec850" stroke="#102a43" strokeWidth="2.5" />
+        <path
+          d="M22 12 C12 10, 6 18, 8 29 C10 40, 17 44, 22 42 C27 44, 34 40, 36 29 C38 18, 32 10, 22 12 Z"
+          fill="#7ec850"
+          stroke="#102a43"
+          strokeWidth="2.5"
+        />
         <path d="M22 12 Q24 5 29 4" fill="none" stroke="#102a43" strokeWidth="2.5" strokeLinecap="round" />
       </svg>
 
@@ -102,66 +140,100 @@ export function AlumniSection() {
           </div>
         </div>
 
-        {/* Cards Grid */}
-        {visible.length === 0 ? (
+        {/* Cards */}
+        {count === 0 ? (
           <div className="bg-white border-2 border-navy rounded-2xl p-8 text-center text-sm text-muted">
-            Alumni tidak ditemukan. Coba kata kunci lain.
+            {alumniData.length === 0
+              ? "Belum ada data alumni yang ditambahkan."
+              : "Alumni tidak ditemukan. Coba kata kunci lain."}
           </div>
         ) : (
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3.5 sm:gap-4">
-            {visible.map((alumni) => (
+          <div className={containerClass}>
+            {visible.map((alumni, idx) => (
               <article
-                key={alumni.id}
-                className="bg-[linear-gradient(170deg,#dff3ff_0%,#fae6f3_55%,#e8dcff_100%)] border-2 border-navy rounded-2xl p-2.5 sm:p-3 shadow-[3px_3px_0_#102a43] hover:-translate-y-1 transition-transform flex flex-col text-center"
+                key={alumni.id ?? `${alumni.nama}-${idx}`}
+                className={`bg-[linear-gradient(170deg,#dff3ff_0%,#fae6f3_55%,#e8dcff_100%)] border-2 border-navy rounded-2xl shadow-[3px_3px_0_#102a43] hover:-translate-y-1 transition-transform flex flex-col text-center ${cardSizeClass}`}
               >
-                {/* Avatar placeholder */}
                 <div className="aspect-[4/4.3] rounded-xl bg-[#dce5ef] border border-navy/20 flex items-end justify-center overflow-hidden mb-2.5">
-                  <svg viewBox="0 0 100 108" className="w-4/5 h-4/5 text-white" aria-hidden="true">
-                    <circle cx="50" cy="36" r="20" fill="currentColor" />
-                    <path d="M12 108 C12 72, 88 72, 88 108 Z" fill="currentColor" />
-                  </svg>
+                  {alumni.foto ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img
+                      src={alumni.foto}
+                      alt={`Foto ${alumni.nama}`}
+                      className="w-full h-full object-cover"
+                    />
+                  ) : (
+                    <svg viewBox="0 0 100 108" className="w-4/5 h-4/5 text-white" aria-hidden="true">
+                      <circle cx="50" cy="36" r="20" fill="currentColor" />
+                      <path d="M12 108 C12 72, 88 72, 88 108 Z" fill="currentColor" />
+                    </svg>
+                  )}
                 </div>
 
-                <h3 className="m-0 text-xs sm:text-sm font-extrabold text-navy leading-snug">
+                <h3
+                  className={`m-0 font-extrabold text-navy leading-snug ${
+                    count === 1 ? "text-base sm:text-lg" : count === 2 ? "text-sm sm:text-base" : "text-xs sm:text-sm"
+                  }`}
+                >
                   {alumni.nama}
                 </h3>
-                <p className="mt-1 mb-0 text-[11px] sm:text-xs text-navy/85 leading-tight">
+                <p
+                  className={`mt-1 mb-0 text-navy/85 leading-tight ${
+                    count === 1 ? "text-sm" : "text-[11px] sm:text-xs"
+                  }`}
+                >
                   {alumni.jurusan}
                 </p>
-                <p className="mt-0.5 mb-0 text-[11px] sm:text-xs text-muted leading-tight">
+                <p
+                  className={`mt-0.5 mb-0 text-muted leading-tight ${
+                    count === 1 ? "text-sm" : "text-[11px] sm:text-xs"
+                  }`}
+                >
                   {alumni.fakultas}
                 </p>
 
-                <div className="border-t border-dashed border-navy/30 my-2 pt-2 text-[11px] text-navy/90 leading-snug mt-auto">
-                  <span className="block">{alumni.whatsapp}</span>
-                  <span className="block text-muted">{alumni.username}</span>
-                </div>
+                {(alumni.whatsapp || alumni.username) && (
+                  <div
+                    className={`border-t border-dashed border-navy/30 my-2 pt-2 text-navy/90 leading-snug mt-auto ${
+                      count === 1 ? "text-xs sm:text-sm" : "text-[11px]"
+                    }`}
+                  >
+                    {alumni.whatsapp && <span className="block">{alumni.whatsapp}</span>}
+                    {alumni.username && <span className="block text-muted">{alumni.username}</span>}
+                  </div>
+                )}
               </article>
             ))}
           </div>
         )}
 
-        {/* Pagination */}
+        {/* Pagination & Counter */}
         <div className="mt-7 flex flex-wrap items-center justify-center gap-3 text-xs sm:text-sm">
-          <button
-            type="button"
-            disabled={safePage <= 1}
-            onClick={() => setPage((p) => Math.max(1, p - 1))}
-            className="px-4 py-1.5 rounded-full bg-white border-2 border-navy font-bold text-navy cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed hover:bg-cream transition-colors"
-          >
-            Sebelumnya
-          </button>
+          {totalPages > 1 && (
+            <button
+              type="button"
+              disabled={safePage <= 1}
+              onClick={() => setPage((p) => Math.max(1, p - 1))}
+              className="px-4 py-1.5 rounded-full bg-white border-2 border-navy font-bold text-navy cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed hover:bg-cream transition-colors"
+            >
+              Sebelumnya
+            </button>
+          )}
           <span className="font-semibold text-navy">
-            {`Halaman ${safePage} dari ${totalPages} (${filtered.length} alumni)`}
+            {totalPages > 1
+              ? `Halaman ${safePage} dari ${totalPages} (${filtered.length} alumni)`
+              : `${filtered.length} alumni`}
           </span>
-          <button
-            type="button"
-            disabled={safePage >= totalPages}
-            onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
-            className="px-4 py-1.5 rounded-full bg-white border-2 border-navy font-bold text-navy cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed hover:bg-cream transition-colors"
-          >
-            Berikutnya
-          </button>
+          {totalPages > 1 && (
+            <button
+              type="button"
+              disabled={safePage >= totalPages}
+              onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
+              className="px-4 py-1.5 rounded-full bg-white border-2 border-navy font-bold text-navy cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed hover:bg-cream transition-colors"
+            >
+              Berikutnya
+            </button>
+          )}
         </div>
       </div>
     </section>
