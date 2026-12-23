@@ -5,56 +5,73 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 const MILESTONES = [
   {
     date: "2027-01-04",
+    endDate: "2027-02-01",
     title: "Pengisian PDSS dibuka",
     range: "4 Januari sampai 1 Februari 2027",
     note: "Diisi sekolah. Tanyakan ke guru BK, ya.",
   },
   {
     date: "2027-02-02",
+    endDate: "2027-02-16",
     title: "Pendaftaran SNBP dibuka",
     range: "2 sampai 16 Februari 2027",
     note: "Pastikan akun SNPMB dan pilihan prodi sudah final.",
   },
   {
     date: "2027-03-29",
+    endDate: "2027-04-05",
     title: "Pendaftaran UTBK-SNBT dibuka",
     range: "29 Maret sampai 5 April 2027",
     note: "Pembayaran biaya UTBK paling lambat 6 April 2027.",
   },
   {
     date: "2027-04-20",
+    endDate: "2027-04-29",
     title: "Pelaksanaan UTBK",
     range: "20 sampai 29 April 2027",
     note: "Ikuti jadwal dan lokasi sesuai kartu peserta.",
   },
   {
     date: "2027-06-01",
+    endDate: "2027-06-01",
     title: "Pengumuman UTBK-SNBT",
     range: "1 Juni 2027",
     note: "Cek hasil seleksi di portal resmi SNPMB.",
   },
 ];
 
-function getNextMilestone() {
-  const now = new Date();
+const toUtcDay = (iso: string) => {
+  const [y, mo, d] = iso.split("-").map(Number);
+  return Date.UTC(y, mo - 1, d);
+};
+
+export function getCountdownState(now = new Date()) {
   const todayUtc = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
   for (const m of MILESTONES) {
-    const [y, mo, d] = m.date.split("-").map(Number);
-    const targetUtc = Date.UTC(y, mo - 1, d);
-    const diffDays = Math.ceil((targetUtc - todayUtc) / 86_400_000);
-    if (diffDays >= 0) return { ...m, days: diffDays };
+    const startUtc = toUtcDay(m.date);
+    const endUtc = toUtcDay(m.endDate);
+    if (todayUtc < startUtc) {
+      return { ...m, days: Math.ceil((startUtc - todayUtc) / 86_400_000), isLive: false };
+    }
+    if (todayUtc <= endUtc) {
+      return { ...m, days: 0, isLive: true };
+    }
   }
-  return { ...MILESTONES[MILESTONES.length - 1], days: 0 };
+  return { ...MILESTONES[MILESTONES.length - 1], days: 0, isLive: true };
 }
 
 export function CountdownCard() {
   const [milestone, setMilestone] = useState(() => ({
     ...MILESTONES[0],
     days: 12,
+    isLive: false,
   }));
 
   useEffect(() => {
-    setMilestone(getNextMilestone());
+    const sync = () => setMilestone(getCountdownState());
+    sync();
+    const timer = setInterval(sync, 60_000);
+    return () => clearInterval(timer);
   }, []);
 
   return (
@@ -91,13 +108,21 @@ export function CountdownCard() {
 
       <div className="bg-gold border-2 border-navy rounded-2xl p-5 sm:p-6 shadow-[6px_6px_0_#102a43] rotate-[1.5deg] hover:rotate-0 transition-transform duration-300">
         <p className="text-xs sm:text-sm font-bold text-navy m-0">{milestone.title}</p>
-        <div className="text-5xl sm:text-6xl font-black text-navy leading-none my-2 tabular-nums">
-          {milestone.days}
-          <span className="sm:hidden text-2xl font-extrabold ml-2">hari lagi</span>
-        </div>
-        <p className="hidden sm:block text-xl font-extrabold text-navy m-0 mb-3">
-          {milestone.days === 0 ? "hari ini!" : "hari lagi"}
-        </p>
+        {milestone.isLive ? (
+          <div className="text-3xl sm:text-4xl font-black text-navy leading-tight my-3">
+            Waktu mu tampil !!!
+          </div>
+        ) : (
+          <>
+            <div className="text-5xl sm:text-6xl font-black text-navy leading-none my-2 tabular-nums">
+              {milestone.days}
+              <span className="sm:hidden text-2xl font-extrabold ml-2">hari lagi</span>
+            </div>
+            <p className="hidden sm:block text-xl font-extrabold text-navy m-0 mb-3">
+              hari lagi
+            </p>
+          </>
+        )}
         <div className="border-t-2 border-dashed border-navy/50 pt-3 mt-3 text-xs sm:text-sm text-navy">
           <b className="block">{milestone.range}</b>
           <span>{milestone.note}</span>
