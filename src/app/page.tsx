@@ -411,102 +411,91 @@ export default function HomePage() {
       </section>
 
       {/* Bottom CTA Banner */}
-      <section className="max-w-[1120px] mx-auto px-4 py-14 sm:px-6 sm:py-16 md:px-10 md:py-20">
-        <div className="card-brutal bg-coral bg-tex-dots rounded-3xl p-7 sm:p-10 md:p-12 relative overflow-hidden flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-          {/* Animated floating decorative elements */}
-          <svg
-            aria-hidden="true"
-            viewBox="0 0 32 32"
-            className="w-6 h-6 absolute top-4 right-8 text-gold animate-float pointer-events-none"
-          >
-            <polygon
-              points="16,2 20,11 30,12 22,19 24,29 16,24 8,29 10,19 2,12 12,11"
-              fill="currentColor"
-              stroke="#102a43"
-              strokeWidth="2"
-              strokeLinejoin="round"
-            />
-          </svg>
+      <section className="relative bg-tex-checkered-animate overflow-hidden py-16 sm:py-20 md:py-24 px-4 sm:px-6 md:px-10">
+        {/* Animated floating elements OUTSIDE the coral box */}
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 84 42"
+          className="w-16 sm:w-20 absolute top-4 left-6 sm:left-16 animate-float pointer-events-none"
+        >
+          <path
+            d="M18 34h46c7 0 12-5 12-11 0-5.5-4-10-9.5-10.8C64.5 6 58.5 2 51.5 2c-6.5 0-12 3.8-14.3 9.3C35 10 32.2 9.5 29.5 9.5c-7.5 0-13.5 6-13.5 13.5 0 .7.1 1.4.2 2C11.5 25.8 8 29.5 8 34h10z"
+            fill="white"
+            stroke="#102a43"
+            strokeWidth="2.5"
+            strokeLinejoin="round"
+          />
+        </svg>
 
-          <svg
-            aria-hidden="true"
-            viewBox="0 0 32 32"
-            className="w-5 h-5 hidden sm:block absolute bottom-4 left-1/2 text-white animate-float pointer-events-none"
-            style={{ animationDelay: "1.1s" }}
-          >
-            <polygon
-              points="16,2 20,11 30,12 22,19 24,29 16,24 8,29 10,19 2,12 12,11"
-              fill="currentColor"
-              stroke="#102a43"
-              strokeWidth="2"
-              strokeLinejoin="round"
-            />
-          </svg>
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 72 48"
+          className="w-12 sm:w-14 absolute top-4 right-6 sm:right-16 animate-float pointer-events-none"
+          style={{ animationDelay: "0.7s" }}
+        >
+          <polygon
+            points="4,24 68,6 44,44 33,28"
+            fill="white"
+            stroke="#102a43"
+            strokeWidth="2.5"
+            strokeLinejoin="round"
+          />
+          <line x1="33" y1="28" x2="68" y2="6" stroke="#102a43" strokeWidth="2.5" />
+        </svg>
 
-          <svg
-            aria-hidden="true"
-            viewBox="0 0 84 42"
-            className="w-16 hidden lg:block absolute top-3 right-[24%] animate-float pointer-events-none"
-            style={{ animationDelay: "0.5s" }}
-          >
-            <path
-              d="M18 34h46c7 0 12-5 12-11 0-5.5-4-10-9.5-10.8C64.5 6 58.5 2 51.5 2c-6.5 0-12 3.8-14.3 9.3C35 10 32.2 9.5 29.5 9.5c-7.5 0-13.5 6-13.5 13.5 0 .7.1 1.4.2 2C11.5 25.8 8 29.5 8 34h10z"
-              fill="white"
-              stroke="#102a43"
-              strokeWidth="2.5"
-              strokeLinejoin="round"
-            />
-          </svg>
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 32 32"
+          className="w-7 h-7 absolute bottom-4 left-10 sm:left-24 text-gold animate-float pointer-events-none"
+          style={{ animationDelay: "1.2s" }}
+        >
+          <polygon
+            points="16,2 20,11 30,12 22,19 24,29 16,24 8,29 10,19 2,12 12,11"
+            fill="currentColor"
+            stroke="#102a43"
+            strokeWidth="2"
+            strokeLinejoin="round"
+          />
+        </svg>
 
-          <div className="relative z-10 max-w-[580px]">
-            <span className="font-hand text-sm sm:text-base text-navy inline-block mb-1">
-              Langkah awal menuju Malang ☆
-            </span>
-            <h2 className="m-0 text-navy font-black text-2xl sm:text-3xl md:text-4xl leading-tight">
-              Sudah siap? Ayo mulai dari tanggal pertama.
-            </h2>
-            <p className="mt-2.5 mb-0 text-xs sm:text-sm md:text-base text-navy/90">
-              Simpan halaman ini agar mudah dibuka kembali kapan saja saat jadwal pendaftaran dibuka.
-            </p>
-          </div>
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 56 40"
+          className="w-11 sm:w-12 absolute bottom-4 right-10 sm:right-24 animate-walk pointer-events-none"
+        >
+          <polygon points="28,4 54,16 28,28 2,16" fill="#102a43" />
+          <path d="M14 22 v10 c0 4 28 4 28 0 v-10" fill="#102a43" />
+          <line x1="48" y1="18" x2="48" y2="33" stroke="#ffd447" strokeWidth="2.5" />
+        </svg>
 
-          <div className="relative z-10 flex flex-wrap items-center gap-3 sm:gap-4 shrink-0">
-            {/* Animated graduation cap & paper plane */}
-            <svg
-              aria-hidden="true"
-              viewBox="0 0 56 40"
-              className="w-11 hidden md:block animate-walk"
-            >
-              <polygon points="28,4 54,16 28,28 2,16" fill="#102a43" />
-              <path d="M14 22 v10 c0 4 28 4 28 0 v-10" fill="#102a43" />
-              <line x1="48" y1="18" x2="48" y2="33" stroke="#ffd447" strokeWidth="2.5" />
-            </svg>
-            <svg
-              aria-hidden="true"
-              viewBox="0 0 72 48"
-              className="w-12 hidden sm:block animate-float"
-            >
-              <polygon
-                points="4,24 68,6 44,44 33,28"
-                fill="white"
-                stroke="#102a43"
-                strokeWidth="2.5"
-                strokeLinejoin="round"
-              />
-              <line x1="33" y1="28" x2="68" y2="6" stroke="#102a43" strokeWidth="2.5" />
-            </svg>
-            <Link
-              href="/timeline"
-              className="btn-3d inline-block bg-navy text-white border-2 border-navy px-5 py-2.5 rounded-full no-underline font-bold text-sm shadow-[3px_3px_0_#ffd447]"
-            >
-              Buka timeline
-            </Link>
-            <Link
-              href="/kuota"
-              className="btn-3d inline-block bg-white text-navy border-2 border-navy px-5 py-2.5 rounded-full no-underline font-bold text-sm shadow-[3px_3px_0_#102a43]"
-            >
-              Cek kuota
-            </Link>
+        <div className="max-w-[1120px] mx-auto relative z-10">
+          <div className="card-brutal bg-coral bg-tex-dots rounded-3xl p-7 sm:p-10 md:p-12 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+            <div className="max-w-[580px]">
+              <span className="font-hand text-sm sm:text-base text-navy inline-block mb-1">
+                Langkah awal menuju Malang ☆
+              </span>
+              <h2 className="m-0 text-navy font-black text-2xl sm:text-3xl md:text-4xl leading-tight">
+                Sudah siap? Ayo mulai dari tanggal pertama.
+              </h2>
+              <p className="mt-2.5 mb-0 text-xs sm:text-sm md:text-base text-navy/90">
+                Simpan halaman ini agar mudah dibuka kembali kapan saja saat jadwal pendaftaran dibuka.
+              </p>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-3 shrink-0">
+              <Link
+                href="/timeline"
+                className="btn-3d inline-block bg-navy text-white border-2 border-navy px-5 py-2.5 rounded-full no-underline font-bold text-sm shadow-[3px_3px_0_#ffd447]"
+              >
+                Buka timeline
+              </Link>
+              <Link
+                href="/kuota"
+                className="btn-3d inline-block bg-white text-navy border-2 border-navy px-5 py-2.5 rounded-full no-underline font-bold text-sm shadow-[3px_3px_0_#102a43]"
+              >
+                Cek kuota
+              </Link>
+            </div>
           </div>
         </div>
       </section>
