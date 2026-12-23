@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { AlumniSection } from "@/components/AlumniSection";
 import { CountdownCard, FaqAccordion, Reveal } from "@/components/HomeInteractive";
 import { Footer } from "@/components/ui";
 
@@ -390,6 +391,9 @@ export default function HomePage() {
           </section>
         </Reveal>
       </main>
+
+      {/* Alumni SMASA di UB */}
+      <AlumniSection />
 
       {/* FAQ Section */}
       <section className="bg-lavender border-y-2 border-navy py-12 px-4 sm:px-6 md:px-10">
