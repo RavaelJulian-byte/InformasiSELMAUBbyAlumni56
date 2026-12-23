@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import quota from "@/data/ub-quota.json";
 import { uktQueryFor } from "@/lib/prodi";
 
@@ -29,7 +29,11 @@ const JENJANG_BADGE: Record<"S1" | "D4" | "D3", string> = {
 
 export function QuotaTable() {
   const searchParams = useSearchParams();
-  const [query, setQuery] = useState(() => searchParams.get("q") ?? "");
+  const urlQuery = searchParams.get("q") ?? "";
+  const [query, setQuery] = useState(urlQuery);
+  useEffect(() => {
+    setQuery(urlQuery);
+  }, [urlQuery]);
   const [faculty, setFaculty] = useState("");
   const [degree, setDegree] = useState<DegreeFilter>("");
   const [path, setPath] = useState<PathFilter>("all");

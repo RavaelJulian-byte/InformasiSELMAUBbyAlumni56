@@ -162,10 +162,10 @@ export function TimelineClient() {
 
   return (
     <>
-      <section className="bg-sky-hero border-b-2 border-navy px-4 py-8 sm:px-6 sm:py-10 md:px-10 lg:px-12">
+      <section className="bg-sky-hero border-b-2 border-navy px-4 pt-4 pb-6 sm:px-6 sm:pt-5 sm:pb-7 md:px-10 md:pt-6 md:pb-8 lg:px-12">
         <div className="max-w-[1120px] mx-auto">
-          <Link href="/" className="inline-block text-xs sm:text-sm font-bold underline mb-3 hover:opacity-80">
-            Kembali ke Beranda
+          <Link href="/" className="inline-block text-xs sm:text-sm font-bold underline mb-2 hover:opacity-80">
+            ← Kembali ke Beranda
           </Link>
           <span className="font-hand text-navy text-sm sm:text-base block">
             peta perjalananmu

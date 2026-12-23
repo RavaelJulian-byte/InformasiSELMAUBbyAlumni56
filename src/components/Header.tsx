@@ -7,7 +7,8 @@ const desktopNav = [
   { href: "/", label: "Beranda" },
   { href: "/timeline", label: "Timeline" },
   { href: "/mandiri", label: "Jalur Seleksi" },
-  { href: "/kuota", label: "Daya Tampung & UKT" },
+  { href: "/kuota", label: "Daya Tampung" },
+  { href: "/ukt", label: "UKT" },
 ];
 
 const mobileNav = [
@@ -25,7 +26,8 @@ export function Header() {
     if (href === "/mandiri") {
       return pathname === "/mandiri" || pathname.startsWith("/mandiri-") || pathname === "/snbp" || pathname === "/snbt";
     }
-    if (href === "/kuota") return pathname === "/kuota" || pathname === "/ukt";
+    if (href === "/kuota") return pathname === "/kuota";
+    if (href === "/ukt") return pathname === "/ukt";
     return pathname === href;
   };
 
@@ -43,7 +45,11 @@ export function Header() {
       <header className={`${bgClass} text-navy px-4 py-3.5 sm:px-6 md:px-10 lg:px-12`}>
         <div className="max-w-[1120px] mx-auto flex items-center justify-between gap-4">
           <Link href="/" className="flex items-center gap-2.5 no-underline shrink-0 group">
-            <span className="w-9 h-9 rounded-full bg-gold border-2 border-navy flex items-center justify-center font-extrabold text-xs text-navy shadow-[2px_2px_0_#102a43] group-hover:scale-105 transition-transform">
+            <span
+              className={`w-9 h-9 rounded-full border-2 border-navy flex items-center justify-center font-extrabold text-xs text-navy shadow-[2px_2px_0_#102a43] group-hover:scale-105 transition-transform ${
+                pathname === "/kuota" ? "bg-white" : "bg-gold"
+              }`}
+            >
               UB
             </span>
             <span className="leading-tight">

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { uktData } from "@/data/ukt";
 import { quotaQueryFor } from "@/lib/prodi";
 
@@ -27,7 +27,11 @@ const normalize = (value: string) => value.toLocaleLowerCase("id-ID").trim();
 
 export function UktTable() {
   const searchParams = useSearchParams();
-  const [query, setQuery] = useState(() => searchParams.get("q") ?? "");
+  const urlQuery = searchParams.get("q") ?? "";
+  const [query, setQuery] = useState(urlQuery);
+  useEffect(() => {
+    setQuery(urlQuery);
+  }, [urlQuery]);
   const [faculty, setFaculty] = useState("");
   const [degree, setDegree] = useState("");
   const [groupValue, setGroupValue] = useState("range");

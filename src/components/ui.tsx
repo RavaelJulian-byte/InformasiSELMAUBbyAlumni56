@@ -32,16 +32,16 @@ export function PageHead({
           : "bg-sky-hero";
 
   return (
-    <section className={`${bg} border-b-2 border-navy px-4 py-8 sm:px-6 sm:py-10 md:px-10 md:py-11 lg:px-12`}>
+    <section className={`${bg} border-b-2 border-navy px-4 pt-4 pb-6 sm:px-6 sm:pt-5 sm:pb-7 md:px-10 md:pt-6 md:pb-8 lg:px-12`}>
       <div className="max-w-[1120px] mx-auto">
-        <Link href={backHref} className="inline-block text-xs sm:text-sm font-bold underline mb-3 hover:opacity-80">
-          {backLabel}
+        <Link href={backHref} className="inline-block text-xs sm:text-sm font-bold underline mb-2 hover:opacity-80">
+          ← {backLabel}
         </Link>
         <span className="font-hand text-navy text-sm sm:text-base block">{eyebrow}</span>
-        <h1 className="mt-1 mb-0 text-navy font-extrabold leading-tight text-2xl sm:text-3xl md:text-4xl lg:text-[2.6rem]">
+        <h1 className="mt-0.5 mb-0 text-navy font-extrabold leading-tight text-2xl sm:text-3xl md:text-4xl lg:text-[2.5rem]">
           {title}
         </h1>
-        <p className="mt-2.5 sm:mt-3 mb-0 max-w-[800px] text-sm sm:text-base text-navy/90">
+        <p className="mt-2 mb-0 max-w-[720px] text-sm sm:text-base text-navy/90">
           {description}
         </p>
       </div>
