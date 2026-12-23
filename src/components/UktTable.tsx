@@ -120,9 +120,25 @@ export function UktTable() {
         </select>
       </div>
 
-      <p id="uktMeta" className="text-muted text-xs sm:text-sm mb-3" aria-live="polite">
-        {`${filtered.length} dari ${uktData.length} program studi ditampilkan`}
-      </p>
+      <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <p id="uktMeta" className="text-muted text-xs sm:text-sm m-0" aria-live="polite">
+          {`${filtered.length} dari ${uktData.length} program studi ditampilkan`}
+        </p>
+        {(query || faculty || degree || groupValue !== "range") && (
+          <button
+            type="button"
+            onClick={() => {
+              setQuery("");
+              setFaculty("");
+              setDegree("");
+              setGroupValue("range");
+            }}
+            className="px-3 py-1 rounded-full text-xs font-bold border-2 border-navy bg-pink-soft text-navy cursor-pointer hover:opacity-90"
+          >
+            Reset filter
+          </button>
+        )}
+      </div>
 
       <div className="overflow-x-auto rounded-2xl border-2 border-navy bg-white shadow-[4px_4px_0_#102a43]">
         <table className="w-full border-collapse text-xs sm:text-sm md:text-base">

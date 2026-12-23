@@ -8,6 +8,13 @@ export const metadata: Metadata = {
     template: "%s | Panduan Masuk UB",
   },
   description: "Panduan informasi penerimaan mahasiswa baru Universitas Brawijaya.",
+  openGraph: {
+    title: "Panduan Masuk UB — Informasi SNBP, SNBT, Mandiri, Kuota & UKT",
+    description:
+      "Ringkasan jadwal seleksi, daya tampung, UKT, dan direktori alumni untuk calon mahasiswa Universitas Brawijaya.",
+    locale: "id_ID",
+    type: "website",
+  },
 };
 
 export default function RootLayout({

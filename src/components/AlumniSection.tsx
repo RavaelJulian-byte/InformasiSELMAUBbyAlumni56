@@ -197,12 +197,30 @@ export function AlumniSection() {
 
                 {(alumni.whatsapp || alumni.username) && (
                   <div
-                    className={`border-t border-dashed border-navy/30 my-2 pt-2 text-navy/90 leading-snug mt-auto ${
+                    className={`border-t border-dashed border-navy/30 my-2 pt-2 text-navy/90 leading-snug mt-auto space-y-0.5 ${
                       count === 1 ? "text-xs sm:text-sm" : "text-[11px]"
                     }`}
                   >
-                    {alumni.whatsapp && <span className="block">{alumni.whatsapp}</span>}
-                    {alumni.username && <span className="block text-muted">{alumni.username}</span>}
+                    {alumni.whatsapp && (
+                      <a
+                        href={`https://wa.me/${alumni.whatsapp.replace(/\D/g, "")}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="block font-medium hover:underline break-all"
+                      >
+                        {alumni.whatsapp}
+                      </a>
+                    )}
+                    {alumni.username && (
+                      <a
+                        href={`https://instagram.com/${alumni.username.replace(/^@/, "")}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="block text-muted hover:underline break-all"
+                      >
+                        {alumni.username}
+                      </a>
+                    )}
                   </div>
                 )}
               </article>

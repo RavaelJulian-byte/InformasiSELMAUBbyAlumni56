@@ -14,6 +14,7 @@ const desktopNav = [
 const mobileNav = [
   { href: "/", label: "Beranda" },
   { href: "/timeline", label: "Timeline" },
+  { href: "/mandiri", label: "Jalur" },
   { href: "/kuota", label: "Kuota" },
   { href: "/ukt", label: "UKT" },
 ];
@@ -91,13 +92,13 @@ export function Header() {
         className="sm:hidden fixed bottom-0 inset-x-0 z-40 bg-white border-t-2 border-navy px-2 py-2 flex items-center justify-around shadow-[0_-3px_10px_rgba(16,42,67,0.08)]"
       >
         {mobileNav.map((item) => {
-          const active = pathname === item.href;
+          const active = isNavActive(item.href);
           return (
             <Link
               key={item.href}
               href={item.href}
               aria-current={active ? "page" : undefined}
-              className={`px-3.5 py-1.5 rounded-full text-xs font-bold no-underline transition-colors ${
+              className={`px-2.5 py-1.5 rounded-full text-[11px] font-bold no-underline transition-colors ${
                 active ? "bg-gold text-navy border-2 border-navy" : "text-navy"
               }`}
             >

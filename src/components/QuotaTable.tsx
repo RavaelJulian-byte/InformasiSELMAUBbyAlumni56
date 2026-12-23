@@ -177,6 +177,21 @@ export function QuotaTable() {
               </button>
             );
           })}
+          {(query || faculty || degree || path !== "all" || sortBy !== "desc") && (
+            <button
+              type="button"
+              onClick={() => {
+                setQuery("");
+                setFaculty("");
+                setDegree("");
+                setPath("all");
+                setSortBy("desc");
+              }}
+              className="px-3 py-1 rounded-full text-xs font-bold border-2 border-navy bg-pink-soft text-navy cursor-pointer hover:opacity-90"
+            >
+              Reset filter
+            </button>
+          )}
         </div>
         <p id="count" className="text-muted text-xs sm:text-sm m-0">
           {`Menampilkan ${filtered.length} dari ${quotaData.length} program studi · Fokus: ${pathLabels[path]}.`}
