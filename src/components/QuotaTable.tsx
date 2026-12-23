@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import quota from "@/data/ub-quota.json";
 import { uktQueryFor } from "@/lib/prodi";
 
@@ -30,10 +30,12 @@ const JENJANG_BADGE: Record<"S1" | "D4" | "D3", string> = {
 export function QuotaTable() {
   const searchParams = useSearchParams();
   const urlQuery = searchParams.get("q") ?? "";
+  const [prevUrlQuery, setPrevUrlQuery] = useState(urlQuery);
   const [query, setQuery] = useState(urlQuery);
-  useEffect(() => {
+  if (urlQuery !== prevUrlQuery) {
+    setPrevUrlQuery(urlQuery);
     setQuery(urlQuery);
-  }, [urlQuery]);
+  }
   const [faculty, setFaculty] = useState("");
   const [degree, setDegree] = useState<DegreeFilter>("");
   const [path, setPath] = useState<PathFilter>("all");
@@ -229,7 +231,14 @@ export function QuotaTable() {
                     key={`${fakultas}-${prodi}`}
                     className="border-b border-navy/15 last:border-b-0 even:bg-[#f4f8fc] hover:bg-gold/20 transition-colors"
                   >
-                    <td className="px-3.5 py-2.5 font-semibold">{prodi}</td>
+                    <td className="px-3.5 py-2.5 font-semibold">
+                      {prodi}
+                      {prodi === "Seni Rupa Murni" && (
+                        <span className="ml-2 inline-block bg-lavender text-navy border border-navy rounded-full px-2 py-0.5 text-[10px] font-bold">
+                          Portofolio
+                        </span>
+                      )}
+                    </td>
                     <td className="px-3.5 py-2.5">{fakultas}</td>
                     <td className="px-3.5 py-2.5">
                       <span

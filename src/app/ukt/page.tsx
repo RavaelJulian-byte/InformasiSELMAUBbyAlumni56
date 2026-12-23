@@ -29,6 +29,23 @@ export default function UktPage() {
           <UktTable />
         </Suspense>
 
+        <div className="mt-6 bg-white border-2 border-navy rounded-2xl p-4 sm:p-5 shadow-[3px_3px_0_#102a43] text-xs sm:text-sm">
+          <b className="text-navy block mb-1">Perbedaan UKT dan IPI</b>
+          <p className="m-0 text-navy/90">
+            <b>UKT (Uang Kuliah Tunggal)</b> dibayarkan setiap semester oleh seluruh mahasiswa (kelompok 1–8 sesuai verifikasi UB).{" "}
+            <b>IPI (Iuran Pengembangan Institusi)</b> dibayarkan pada jalur Seleksi Mandiri UB sesuai ketentuan resmi pada{" "}
+            <a
+              href="https://selma.ub.ac.id/ipi/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline font-bold"
+            >
+              halaman IPI SELMA UB
+            </a>
+            .
+          </p>
+        </div>
+
         <RefsBox
           title="Sumber resmi dan pembaruan"
           items={[

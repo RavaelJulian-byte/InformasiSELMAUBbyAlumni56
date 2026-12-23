@@ -25,7 +25,25 @@ export default function KuotaPage() {
         </Suspense>
 
         <Notice className="mt-6">
-          Angka SNBP/SNBT menggunakan data daya tampung 2026, sedangkan angka SMUB menggunakan kuota jalur Prestasi/Rapor 2027. Kuota SMUB Nilai UTBK dan SMPD belum terverifikasi.
+          Angka SNBP/SNBT menggunakan data daya tampung 2026, sedangkan angka SMUB menggunakan kuota jalur Prestasi/Rapor 2027. Kuota SMUB Nilai UTBK dan SMPD belum terverifikasi. Untuk syarat kesehatan/buta warna tiap program studi, periksa daftar resmi{" "}
+          <a
+            href="https://selma.ub.ac.id/program-studi-sarjana-universitas-brawijaya/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="underline font-bold"
+          >
+            Program Sarjana
+          </a>{" "}
+          atau{" "}
+          <a
+            href="https://selma.ub.ac.id/daftar-program-studi-diploma-dan-persyaratan/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="underline font-bold"
+          >
+            Program Diploma/Vokasi
+          </a>{" "}
+          di SELMA UB.
         </Notice>
 
         <RefsBox title="Sumber data" items={[...UB_SOURCES]} />

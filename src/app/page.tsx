@@ -245,25 +245,80 @@ export default function HomePage() {
               Kenalan Dulu dengan Universitas Brawijaya
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
-              {[
-                { label: "Foto Gedung Rektorat", caption: "Gedung Rektorat", bg: "bg-sky-hero", rot: "-rotate-1" },
-                { label: "Foto Gerbang UB", caption: "Gerbang Utama Kampus", bg: "bg-gold", rot: "rotate-1" },
-                { label: "Foto Alumni di UB", caption: "Kakak Kelasmu di Sini", bg: "bg-pink-soft", rot: "-rotate-1" },
-              ].map((card) => (
-                <div
-                  key={card.caption}
-                  className={`bg-white border-2 border-navy p-3.5 pb-4 shadow-[4px_4px_0_#102a43] ${card.rot} hover:rotate-0 hover:-translate-y-1 transition-all`}
-                >
-                  <div
-                    className={`${card.bg} aspect-[4/3] flex items-center justify-center text-xs sm:text-sm font-semibold text-navy/80 border border-navy/20`}
-                  >
-                    {card.label}
-                  </div>
-                  <p className="font-hand text-center text-sm sm:text-base text-navy mt-3 mb-0">
-                    {card.caption}
-                  </p>
+              {/* Polaroid 1: Gedung Rektorat */}
+              <div className="bg-white border-2 border-navy p-3.5 pb-4 shadow-[4px_4px_0_#102a43] -rotate-1 hover:rotate-0 hover:-translate-y-1 transition-all">
+                <div className="bg-sky-hero aspect-[4/3] border border-navy/20 overflow-hidden flex items-end justify-center">
+                  <svg viewBox="0 0 240 180" className="w-full h-full" aria-hidden="true">
+                    <rect x="0" y="148" width="240" height="32" fill="#7ec850" />
+                    <line x1="0" y1="148" x2="240" y2="148" stroke="#102a43" strokeWidth="2.5" />
+                    <circle cx="34" cy="126" r="18" fill="#439a55" stroke="#102a43" strokeWidth="2" />
+                    <circle cx="206" cy="126" r="18" fill="#439a55" stroke="#102a43" strokeWidth="2" />
+                    <line x1="120" y1="20" x2="120" y2="34" stroke="#102a43" strokeWidth="2.5" />
+                    <polygon points="120,30 80,54 160,54" fill="#102a43" />
+                    <polygon points="120,46 68,70 172,70" fill="#102a43" />
+                    <polygon points="120,62 56,86 184,86" fill="#102a43" />
+                    <rect x="64" y="86" width="112" height="62" fill="#fdf9ef" stroke="#102a43" strokeWidth="2.5" />
+                    <rect x="78" y="94" width="84" height="18" fill="white" stroke="#102a43" strokeWidth="1.5" />
+                    <text x="120" y="106" textAnchor="middle" fontSize="8" fontWeight="800" fill="#102a43">
+                      REKTORAT UB
+                    </text>
+                    <rect x="102" y="120" width="36" height="28" fill="#102a43" />
+                    <rect x="108" y="124" width="10" height="24" fill="#b7dffb" />
+                    <rect x="122" y="124" width="10" height="24" fill="#b7dffb" />
+                  </svg>
                 </div>
-              ))}
+                <p className="font-hand text-center text-sm sm:text-base text-navy mt-3 mb-0">
+                  Gedung Rektorat
+                </p>
+              </div>
+
+              {/* Polaroid 2: Gerbang Utama Kampus */}
+              <div className="bg-white border-2 border-navy p-3.5 pb-4 shadow-[4px_4px_0_#102a43] rotate-1 hover:rotate-0 hover:-translate-y-1 transition-all">
+                <div className="bg-gold aspect-[4/3] border border-navy/20 overflow-hidden flex items-end justify-center">
+                  <svg viewBox="0 0 240 180" className="w-full h-full" aria-hidden="true">
+                    <rect x="0" y="148" width="240" height="32" fill="#7ec850" />
+                    <line x1="0" y1="148" x2="240" y2="148" stroke="#102a43" strokeWidth="2.5" />
+                    <rect x="34" y="64" width="26" height="84" fill="#fdf9ef" stroke="#102a43" strokeWidth="2.5" />
+                    <rect x="180" y="64" width="26" height="84" fill="#fdf9ef" stroke="#102a43" strokeWidth="2.5" />
+                    <rect x="26" y="48" width="188" height="24" rx="4" fill="#102a43" />
+                    <text x="120" y="64" textAnchor="middle" fontSize="9.5" fontWeight="800" fill="#ffd447">
+                      UNIVERSITAS BRAWIJAYA
+                    </text>
+                    <path d="M 80 148 L 104 112 L 136 112 L 160 148 Z" fill="#e5edf2" stroke="#102a43" strokeWidth="2" />
+                    <circle cx="120" cy="108" r="7" fill="#f78c6b" stroke="#102a43" strokeWidth="2" />
+                    <rect x="113" y="116" width="14" height="20" rx="4" fill="#176b87" stroke="#102a43" strokeWidth="2" />
+                  </svg>
+                </div>
+                <p className="font-hand text-center text-sm sm:text-base text-navy mt-3 mb-0">
+                  Gerbang Utama Kampus
+                </p>
+              </div>
+
+              {/* Polaroid 3: Kakak Kelasmu di Sini */}
+              <div className="bg-white border-2 border-navy p-3.5 pb-4 shadow-[4px_4px_0_#102a43] -rotate-1 hover:rotate-0 hover:-translate-y-1 transition-all">
+                <div className="bg-pink-soft aspect-[4/3] border border-navy/20 overflow-hidden flex items-end justify-center">
+                  <svg viewBox="0 0 240 180" className="w-full h-full" aria-hidden="true">
+                    <rect x="0" y="148" width="240" height="32" fill="#d8f3dc" />
+                    <line x1="0" y1="148" x2="240" y2="148" stroke="#102a43" strokeWidth="2.5" />
+                    {/* Student 1 */}
+                    <circle cx="82" cy="82" r="14" fill="#ffd447" stroke="#102a43" strokeWidth="2.5" />
+                    <path d="M 60 148 C 60 112, 104 112, 104 148 Z" fill="#102a43" />
+                    {/* Student 2 */}
+                    <circle cx="158" cy="82" r="14" fill="#ffd447" stroke="#102a43" strokeWidth="2.5" />
+                    <path d="M 136 148 C 136 112, 180 112, 180 148 Z" fill="#102a43" />
+                    {/* Center student with UB 56 */}
+                    <circle cx="120" cy="70" r="16" fill="#ffd447" stroke="#102a43" strokeWidth="2.5" />
+                    <path d="M 94 148 C 94 102, 146 102, 146 148 Z" fill="#176b87" stroke="#102a43" strokeWidth="2.5" />
+                    <rect x="107" y="114" width="26" height="16" rx="4" fill="#ffd447" stroke="#102a43" strokeWidth="1.5" />
+                    <text x="120" y="125" textAnchor="middle" fontSize="9" fontWeight="900" fill="#102a43">
+                      UB 56
+                    </text>
+                  </svg>
+                </div>
+                <p className="font-hand text-center text-sm sm:text-base text-navy mt-3 mb-0">
+                  Kakak Kelasmu di Sini
+                </p>
+              </div>
             </div>
           </section>
         </Reveal>
