@@ -161,7 +161,9 @@ export function AlumniSection() {
                     <img
                       src={`${basePath}${alumni.foto}`}
                       alt={`Foto ${alumni.nama}`}
-                      className="w-full h-full object-cover"
+                      loading="lazy"
+                      decoding="async"
+                      className="w-full h-full object-cover object-top"
                     />
                   ) : (
                     <svg viewBox="0 0 100 108" className="w-4/5 h-4/5 text-white" aria-hidden="true">

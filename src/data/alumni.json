@@ -5,7 +5,8 @@
     "jurusan": "S1 Teknik Informatika",
     "fakultas": "Fakultas Ilmu Komputer (FILKOM)",
     "whatsapp": "+6288805634050",
-    "username": "@ravaeljuln_"
+    "username": "@ravaeljuln_",
+    "foto": "/alumni/1.jpg"
   },
   {
     "id": 2,
@@ -13,7 +14,8 @@
     "jurusan": "S1 Budidaya Perairan (Akuakultur)",
     "fakultas": "Fakultas Perikanan dan Ilmu Kelautan (FPIK)",
     "whatsapp": "+6285231614252",
-    "username": "@Farrellistyawan"
+    "username": "@Farrellistyawan",
+    "foto": "/alumni/2.jpg"
   },
   {
     "id": 3,
@@ -21,7 +23,8 @@
     "jurusan": "S1 Kedokteran",
     "fakultas": "Fakultas Kedokteran (FK)",
     "whatsapp": "+6281225912236",
-    "username": "@adrian_veri_vanza"
+    "username": "@adrian_veri_vanza",
+    "foto": "/alumni/3.jpg"
   },
   {
     "id": 4,
@@ -29,7 +32,8 @@
     "jurusan": "S1 Ilmu Administrasi Bisnis",
     "fakultas": "Fakultas Ilmu Administrasi (FIA)",
     "whatsapp": "+6281330252888",
-    "username": "@chrstian_andreanto"
+    "username": "@chrstian_andreanto",
+    "foto": "/alumni/4.jpg"
   },
   {
     "id": 5,
@@ -37,7 +41,8 @@
     "jurusan": "S1 Teknologi Industri Pertanian",
     "fakultas": "Fakultas Teknologi Agroindustri dan Biosistem (FTAB)",
     "whatsapp": "+6282323421392",
-    "username": "@ariennfd"
+    "username": "@ariennfd",
+    "foto": "/alumni/5.jpg"
   },
   {
     "id": 6,
@@ -45,6 +50,7 @@
     "jurusan": "D3 Administrasi Bisnis",
     "fakultas": "Fakultas Vokasi (FV)",
     "whatsapp": "+6285706284480",
-    "username": "@zin1sung"
+    "username": "@zin1sung",
+    "foto": "/alumni/6.jpg"
   }
 ]
