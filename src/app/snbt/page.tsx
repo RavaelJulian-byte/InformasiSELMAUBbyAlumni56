@@ -11,9 +11,9 @@ export default function SnbtPage() {
     <>
       <PageHead
         tone="sky"
-        eyebrow="jalur nasional berbasis tes"
+        eyebrow="Jalur Nasional Berbasis Tes"
         title="UTBK-SNBT 2027"
-        description="SNBT merupakan salah satu jalur seleksi masuk PTN di Indonesia berdasarkan UTBK (Ujian Tulis Berbasis Komputer) untuk mengukur kemampuan akademik, skolastik, dan potensi kognitif mereka, yang hasilnya digunakan sebagai dasar seleksi masuk ke berbagai program studi di PTN."
+        description="SNBT merupakan salah satu jalur seleksi masuk PTN di Indonesia berdasarkan UTBK (Ujian Tulis Berbasis Komputer) untuk mengukur kemampuan akademik, skolastik, dan potensi kognitif peserta, yang hasilnya digunakan sebagai dasar seleksi masuk ke berbagai program studi di PTN."
       />
 
       <main className="max-w-[1120px] mx-auto px-4 py-7 sm:px-6 sm:py-9 md:px-10 md:py-11">

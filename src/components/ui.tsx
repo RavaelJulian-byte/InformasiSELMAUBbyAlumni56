@@ -52,7 +52,7 @@ export function PageHead({
 export function Notice({
   children,
   className = "",
-  title = "baca ini dulu",
+  title = "Baca ini terlebih dahulu",
 }: {
   children: ReactNode;
   className?: string;
@@ -100,7 +100,7 @@ export function RefsBox({
 }
 
 export function Footer({
-  note = "Website informasi independen. Bukan situs resmi Universitas Brawijaya atau SNPMB. Selalu periksa pengumuman terbaru dari penyelenggara.",
+  note = "Situs informasi independen, bukan situs resmi Universitas Brawijaya maupun SNPMB. Selalu periksa pengumuman terbaru dari penyelenggara resmi.",
 }: {
   note?: string;
 }) {
@@ -108,7 +108,7 @@ export function Footer({
     <footer className="bg-navy text-white px-4 pt-10 pb-24 sm:px-6 sm:py-10 md:py-12 mt-10">
       <div className="max-w-[1120px] mx-auto">
         <p className="font-hand text-lg sm:text-xl text-white m-0 mb-2">
-          semangat, sampai ketemu di Malang!
+          Semangat, sampai bertemu di Malang!
         </p>
         <p className="font-bold text-sm sm:text-base m-0">
           Alumni SMA Negeri 1 Ngawi Angkatan 56

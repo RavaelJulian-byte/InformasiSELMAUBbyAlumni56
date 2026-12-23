@@ -11,7 +11,7 @@ export default function SnbpPage() {
     <>
       <PageHead
         tone="sky"
-        eyebrow="jalur nasional berbasis prestasi"
+        eyebrow="Jalur Nasional Berbasis Prestasi"
         title="SNBP 2027"
         description="Seleksi Nasional Berdasarkan Prestasi menggunakan rapor dan/atau prestasi nonakademik sesuai ketentuan SNPMB dan kebijakan program studi."
       />
@@ -21,8 +21,8 @@ export default function SnbpPage() {
           <div className="card-brutal bg-white rounded-2xl p-5 sm:p-[22px] text-sm sm:text-base space-y-2.5">
             <h3 className="mt-0 text-navy font-bold text-lg sm:text-xl">Jadwal</h3>
             <p className="m-0">Pengumuman kuota sekolah: <b>29 Desember 2026</b></p>
-            <p className="m-0">Masa Sanggah: <b>29 Desember 2026-15 Januari 2027</b></p>
-            <p className="m-0">Registrasi akun SNPMB sekolah: <b>4-22 Januari 2027</b></p>
+            <p className="m-0">Masa Sanggah: <b>29 Desember 2026 – 15 Januari 2027</b></p>
+            <p className="m-0">Registrasi akun SNPMB sekolah: <b>4 – 22 Januari 2027</b></p>
             <p className="m-0">Pengisian PDSS oleh sekolah: <b>4 Januari–1 Februari 2027</b></p>
             <p className="m-0">Registrasi akun SNPMB siswa: <b>13 Januari–16 Februari 2027</b></p>
             <p className="m-0">Pendaftaran: <b>2–16 Februari 2027</b></p>

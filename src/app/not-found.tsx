@@ -10,7 +10,7 @@ export default function NotFound() {
           Halaman tidak ditemukan
         </h1>
         <p className="mx-auto max-w-[520px] text-sm sm:text-base">
-          Alamat yang kamu buka tidak tersedia. Kembali ke beranda atau lihat daftar jurusan dan kuota.
+          Alamat halaman yang Anda buka tidak tersedia. Silakan kembali ke beranda atau lihat daftar program studi dan daya tampung.
         </p>
         <div className="mt-6 flex flex-wrap justify-center gap-2.5 sm:gap-3">
           <Link

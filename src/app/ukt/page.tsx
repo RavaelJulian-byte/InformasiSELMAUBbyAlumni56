@@ -15,7 +15,7 @@ export default function UktPage() {
     <>
       <PageHead
         tone="pink"
-        eyebrow="informasi biaya pendidikan"
+        eyebrow="Informasi Biaya Pendidikan"
         title="Uang Kuliah Tunggal (UKT)"
         description="Cari program studi dan lihat rentang maupun nominal UKT untuk setiap kelompok pembayaran berdasarkan data yang dipublikasikan SELMA UB."
       />

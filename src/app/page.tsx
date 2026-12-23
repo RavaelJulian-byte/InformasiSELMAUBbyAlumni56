@@ -19,12 +19,12 @@ export default function HomePage() {
         <div className="max-w-[1120px] mx-auto px-4 pt-6 pb-8 sm:px-6 sm:pt-10 md:px-10 lg:px-12 grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
           <div className="md:col-span-7">
             <span className="font-hand text-sm sm:text-base text-navy inline-block mb-2">
-              buat kamu yang lagi ngincer Brawijaya ☆
+              Untuk kamu yang sedang mengincar Brawijaya ☆
             </span>
             <h1 className="m-0 text-3xl sm:text-4xl md:text-5xl lg:text-[3.35rem] font-black leading-[1.08] tracking-tight text-navy">
-              Pengen kuliah di UB? Cek dulu{" "}
+              Ingin kuliah di UB? Cek dulu{" "}
               <span className="relative inline-block">
-                jalannya di sini.
+                alurnya di sini.
                 <svg
                   aria-hidden="true"
                   viewBox="0 0 260 14"
@@ -42,7 +42,7 @@ export default function HomePage() {
               </span>
             </h1>
             <p className="mt-5 mb-6 max-w-[560px] text-sm sm:text-base md:text-lg text-navy/90">
-              Jadwal daftar, pilihan jalur, kuota jurusan, sampai UKT sudah dikumpulin kakak-kakak alumni, jadi kamu nggak perlu buka banyak tab.
+              Jadwal pendaftaran, pilihan jalur, kuota program studi, hingga UKT sudah dirangkum oleh para alumni agar kamu tidak perlu membuka banyak halaman.
             </p>
             <div className="flex flex-col sm:flex-row flex-wrap gap-3">
               <Link
@@ -177,13 +177,13 @@ export default function HomePage() {
               Jalan Veteran, Malang
             </span>
             <h2 className="mt-1 mb-6 text-navy font-extrabold text-2xl sm:text-3xl">
-              Kenalan dulu sama Universitas Brawijaya
+              Kenalan Dulu dengan Universitas Brawijaya
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
               {[
-                { label: "Foto Gedung Rektorat", caption: "gedung rektorat", bg: "bg-sky-hero", rot: "-rotate-1" },
-                { label: "Foto gerbang UB", caption: "pintu gerbang impian", bg: "bg-gold", rot: "rotate-1" },
-                { label: "Foto alumni di UB", caption: "kakak kelasmu di sini", bg: "bg-pink-soft", rot: "-rotate-1" },
+                { label: "Foto Gedung Rektorat", caption: "Gedung Rektorat", bg: "bg-sky-hero", rot: "-rotate-1" },
+                { label: "Foto Gerbang UB", caption: "Gerbang Utama Kampus", bg: "bg-gold", rot: "rotate-1" },
+                { label: "Foto Alumni di UB", caption: "Kakak Kelasmu di Sini", bg: "bg-pink-soft", rot: "-rotate-1" },
               ].map((card) => (
                 <div
                   key={card.caption}
@@ -207,13 +207,13 @@ export default function HomePage() {
         <Reveal delayMs={60}>
           <section className="mb-14">
             <h2 className="mt-0 mb-6 text-navy font-extrabold text-2xl sm:text-3xl">
-              ☆ Langkah 1: tentukan jurusan incaranmu
+              ☆ Langkah 1: Tentukan Jurusan Incaranmu
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
               <div className="bg-mint border-2 border-navy rounded-2xl p-5 shadow-[4px_4px_0_#102a43] md:-rotate-1 hover:rotate-0 transition-transform">
-                <span className="font-hand text-sm text-navy block">pertama</span>
+                <span className="font-hand text-sm text-navy block">Pertama</span>
                 <h3 className="mt-1 mb-2 text-navy font-extrabold text-lg">
-                  Saring per fakultas &amp; kuota
+                  Saring per Fakultas &amp; Kuota
                 </h3>
                 <p className="text-sm mb-4">
                   Pilih fakultas dan jenjang (S1/D3/D4), lalu urutkan dari kuota terbanyak.
@@ -224,12 +224,12 @@ export default function HomePage() {
               </div>
 
               <div className="bg-pink-soft border-2 border-navy rounded-2xl p-5 shadow-[4px_4px_0_#102a43] md:rotate-1 hover:rotate-0 transition-transform">
-                <span className="font-hand text-sm text-navy block">terus</span>
+                <span className="font-hand text-sm text-navy block">Kedua</span>
                 <h3 className="mt-1 mb-2 text-navy font-extrabold text-lg">
-                  Intip rentang UKT
+                  Cek Rentang UKT
                 </h3>
                 <p className="text-sm mb-4">
-                  Bandingkan UKT Kelompok 1 sampai 8 antar jurusan sebelum menentukan pilihan.
+                  Bandingkan UKT Kelompok 1 sampai 8 antarprogram studi sebelum menentukan pilihan.
                 </p>
                 <Link href="/ukt" className="text-sm font-extrabold underline">
                   Buka daftar UKT
@@ -237,12 +237,12 @@ export default function HomePage() {
               </div>
 
               <div className="bg-lavender border-2 border-navy rounded-2xl p-5 shadow-[4px_4px_0_#102a43] md:-rotate-1 hover:rotate-0 transition-transform">
-                <span className="font-hand text-sm text-navy block">jangan lupa</span>
+                <span className="font-hand text-sm text-navy block">Jangan lupa</span>
                 <h3 className="mt-1 mb-2 text-navy font-extrabold text-lg">
-                  Cek syarat khusus prodi
+                  Cek Syarat Khusus Prodi
                 </h3>
                 <p className="text-sm mb-4">
-                  Ada prodi yang minta bebas buta warna atau portofolio seni/olahraga.
+                  Beberapa program studi mensyaratkan bebas buta warna atau portofolio seni/olahraga.
                 </p>
                 <a
                   href="https://selma.ub.ac.id/program-studi-sarjana-universitas-brawijaya/"
@@ -261,30 +261,30 @@ export default function HomePage() {
         <Reveal delayMs={80}>
           <section className="mb-14">
             <h2 className="mt-0 mb-6 text-navy font-extrabold text-2xl sm:text-3xl">
-              Langkah 2: pilih pintu masukmu
+              Langkah 2: Pilih Jalur Masukmu
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
               {[
                 {
-                  eyebrow: "pintu prestasi",
+                  eyebrow: "Jalur Prestasi",
                   title: "SNBP",
-                  desc: "Dinilai dari rapor dan/atau prestasi, untuk siswa eligible dengan data PDSS.",
+                  desc: "Dinilai dari rapor dan/atau prestasi, bagi siswa eligible dengan data PDSS.",
                   cta: "Pelajari SNBP",
                   href: "/snbp",
                   bg: "bg-coral",
                 },
                 {
-                  eyebrow: "pintu tes",
+                  eyebrow: "Jalur Tes",
                   title: "SNBT",
-                  desc: "Seleksi nasional berdasarkan hasil UTBK. Waktunya adu latihan soal.",
+                  desc: "Seleksi nasional berdasarkan hasil UTBK. Saatnya fokus berlatih soal.",
                   cta: "Pelajari SNBT",
                   href: "/snbt",
                   bg: "bg-sky-hero",
                 },
                 {
-                  eyebrow: "pintu kampus",
+                  eyebrow: "Jalur Kampus",
                   title: "Mandiri UB",
-                  desc: "Prestasi, rapor, nilai UTBK, disabilitas, IUP, dan vokasi/PSDKU.",
+                  desc: "Skema prestasi, rapor, nilai UTBK, disabilitas, IUP, dan vokasi/PSDKU.",
                   cta: "Lihat jalur mandiri",
                   href: "/mandiri",
                   bg: "bg-gold",
@@ -315,7 +315,7 @@ export default function HomePage() {
         <Reveal delayMs={100}>
           <section className="mb-10">
             <h2 className="mt-0 mb-6 text-navy font-extrabold text-2xl sm:text-3xl">
-              Langkah 3: lingkari tanggalnya
+              Langkah 3: Catat Tanggal Pentingnya
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
               <div className="bg-white border-2 border-navy rounded-2xl p-5 shadow-[4px_4px_0_#102a43] text-sm space-y-3">
@@ -346,7 +346,7 @@ export default function HomePage() {
               </div>
             </div>
             <p className="text-xs sm:text-sm text-muted mt-4">
-              Data memadukan publikasi resmi UB dan SNPMB 2026 dan 2027. Selalu cek{" "}
+              Data memadukan publikasi resmi UB dan SNPMB tahun 2026 serta 2027. Selalu periksa{" "}
               <a href="https://selma.ub.ac.id/" target="_blank" rel="noopener noreferrer" className="underline font-semibold">
                 SELMA UB
               </a>{" "}
@@ -364,10 +364,10 @@ export default function HomePage() {
         <div className="max-w-[1120px] mx-auto">
           <div className="text-center mb-7">
             <span className="font-hand text-sm sm:text-base text-navy block">
-              yang sering ditanyain
+              Pertanyaan yang sering diajukan
             </span>
             <h2 className="mt-1 mb-0 text-navy font-extrabold text-2xl sm:text-3xl">
-              Masih ada yang bikin bingung?
+              Masih ada yang membingungkan?
             </h2>
           </div>
           <FaqAccordion />
@@ -379,10 +379,10 @@ export default function HomePage() {
         <div className="bg-coral border-2 border-navy rounded-2xl p-6 sm:p-8 shadow-[6px_6px_0_#102a43] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
           <div>
             <h2 className="m-0 text-navy font-black text-xl sm:text-2xl md:text-3xl leading-tight">
-              Udah siap? Gas, mulai dari tanggal pertama.
+              Sudah siap? Ayo mulai dari tanggal pertama.
             </h2>
             <p className="mt-1.5 mb-0 text-xs sm:text-sm text-navy/90">
-              Simpan halaman ini biar gampang dibuka lagi.
+              Simpan halaman ini agar mudah dibuka kembali.
             </p>
           </div>
           <div className="flex items-center gap-4 shrink-0">

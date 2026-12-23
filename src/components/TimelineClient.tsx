@@ -46,7 +46,7 @@ const EVENTS: TimelineEvent[] = [
     track: ["Mandiri"],
     time: "16 Februari – 5 April",
     title: "Pendaftaran IUP Intake I",
-    description: "Untuk yang ingin ikut program internasional.",
+    description: "Bagi calon mahasiswa yang ingin mengikuti program internasional.",
     estimated: true,
     link: { label: "Detail Mandiri UB", href: "/mandiri" },
   },
@@ -110,7 +110,7 @@ const EVENTS: TimelineEvent[] = [
     track: ["Mandiri"],
     time: "1 – 20 Juni",
     title: "Pendaftaran SMUB Nilai UTBK",
-    description: "Seleksi mandiri memakai nilai UTBK-SNBT.",
+    description: "Seleksi mandiri menggunakan nilai UTBK-SNBT.",
     estimated: true,
     link: { label: "Detail Mandiri UB", href: "/mandiri" },
   },
@@ -168,10 +168,10 @@ export function TimelineClient() {
             ← Kembali ke Beranda
           </Link>
           <span className="font-hand text-navy text-sm sm:text-base block">
-            peta perjalananmu
+            Peta Perjalananmu
           </span>
           <h1 className="mt-1 mb-4 text-navy font-extrabold leading-tight text-2xl sm:text-3xl md:text-4xl lg:text-[2.6rem]">
-            Dari PDSS sampai jadi maba
+            Dari PDSS hingga Menjadi Mahasiswa Baru
           </h1>
 
           <div className="flex flex-wrap gap-2 mb-3" role="group" aria-label="Filter jalur timeline">
@@ -252,7 +252,7 @@ export function TimelineClient() {
 
         <div className="text-center mt-12">
           <p className="font-hand text-xl sm:text-2xl text-navy m-0">
-            finish! sampai ketemu di Brawijaya
+            Selesai! Sampai bertemu di Universitas Brawijaya.
           </p>
           <p className="text-xs sm:text-sm text-muted mt-2">
             Sumber:{" "}

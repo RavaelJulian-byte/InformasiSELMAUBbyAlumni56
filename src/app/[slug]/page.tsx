@@ -46,7 +46,7 @@ const MANDIRI_PAGES: Record<string, MandiriDetail> = {
   "mandiri-utbk": {
     title: "SMUB Nilai UTBK",
     description:
-      "Seleksi mandiri menggunakan nilai SNBT-UTBK, dengan ketentuan tambahan yang dicantumkan pada pengumuman UB. Halaman yang tersedia memuat pengumuman tahun akademik 2026/2027, sehingga detailnya bukan jadwal 2027.",
+      "Seleksi mandiri menggunakan nilai UTBK-SNBT, dengan ketentuan tambahan yang dicantumkan pada pengumuman UB. Halaman yang tersedia memuat pengumuman tahun akademik 2026/2027, sehingga detailnya bukan jadwal 2027.",
     scheduleAndFee:
       "Jadwal 2026 yang tercantum: pendaftaran 1–20 Juni 2026, finalisasi sampai 22 Juni, pengumuman 7 Juli 2026. Jadwal 2027 belum dapat dipastikan dari pengumuman tersebut.",
     requirements:
@@ -139,7 +139,7 @@ export default async function MandiriDetailPage({
         tone="gold"
         backHref="/mandiri"
         backLabel="Kembali ke pilihan jalur mandiri"
-        eyebrow="jalur Mandiri UB"
+        eyebrow="Jalur Mandiri UB"
         title={page.title}
         description={page.description}
       />

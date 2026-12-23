@@ -110,7 +110,7 @@ export function CountdownCard() {
         <p className="text-xs sm:text-sm font-bold text-navy m-0">{milestone.title}</p>
         {milestone.isLive ? (
           <div className="text-3xl sm:text-4xl font-black text-navy leading-tight my-3">
-            Waktu mu tampil !!!
+            Waktumu tampil!
           </div>
         ) : (
           <>
@@ -146,8 +146,8 @@ const FAQ_ITEMS = [
     a: "Kelompok UKT ditetapkan UB setelah verifikasi. UKT juga berbeda dari IPI.",
   },
   {
-    q: "Ini website resmi UB?",
-    a: "Bukan. Ini website independen buatan alumni SMA Negeri 1 Ngawi Angkatan 56.",
+    q: "Apakah ini website resmi UB?",
+    a: "Bukan. Ini adalah situs informasi independen buatan alumni SMA Negeri 1 Ngawi Angkatan 56.",
   },
 ];
 

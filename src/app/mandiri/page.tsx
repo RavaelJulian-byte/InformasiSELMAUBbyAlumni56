@@ -51,7 +51,7 @@ export default function MandiriPage() {
     <>
       <PageHead
         tone="gold"
-        eyebrow="seleksi mandiri Universitas Brawijaya"
+        eyebrow="Seleksi Mandiri Universitas Brawijaya"
         title="Mandiri UB 2027"
         description="UB memiliki beberapa skema seleksi mandiri. Persyaratan, proses seleksi, dan program studi yang tersedia berbeda pada setiap jalur."
       />
