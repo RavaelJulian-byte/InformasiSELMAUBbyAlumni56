@@ -71,6 +71,17 @@
   animation-play-state: paused;
 }
 
+.animate-alumni-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 34s linear infinite;
+}
+
+.animate-alumni-marquee:hover,
+.animate-alumni-marquee:focus-within {
+  animation-play-state: paused;
+}
+
 .animate-float {
   animation: floatSlow 4s ease-in-out infinite;
 }
@@ -100,6 +111,7 @@
     scroll-behavior: auto;
   }
   .animate-marquee,
+  .animate-alumni-marquee,
   .animate-float,
   .animate-walk,
   .animate-flag {
