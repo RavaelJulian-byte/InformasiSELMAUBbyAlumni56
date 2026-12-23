@@ -50,12 +50,13 @@ export default function MandiriPage() {
   return (
     <>
       <PageHead
-        eyebrow="Seleksi mandiri Universitas Brawijaya"
+        tone="gold"
+        eyebrow="seleksi mandiri Universitas Brawijaya"
         title="Mandiri UB 2027"
         description="UB memiliki beberapa skema seleksi mandiri. Persyaratan, proses seleksi, dan program studi yang tersedia berbeda pada setiap jalur."
       />
 
-      <main className="max-w-[1120px] mx-auto px-4 py-7 sm:px-6 sm:py-9 md:px-8 md:py-11">
+      <main className="max-w-[1120px] mx-auto px-4 py-7 sm:px-6 sm:py-9 md:px-10 md:py-11">
         <Notice className="mb-6">
           Jangan menyamakan semua jalur mandiri. Baca halaman masing-masing dan periksa persyaratan program studi, termasuk ketentuan kesehatan, buta warna, serta disabilitas.
         </Notice>
@@ -64,7 +65,7 @@ export default function MandiriPage() {
           {mandiriTracks.map((track) => (
             <article
               key={track.href}
-              className="bg-white border border-[#e1e9ef] rounded-2xl p-5 sm:p-[22px] shadow-[0_8px_25px_#102a430b] flex flex-col justify-between"
+              className="card-brutal bg-white rounded-2xl p-5 sm:p-[22px] flex flex-col justify-between"
             >
               <div>
                 <h3 className="mt-0 mb-2 text-navy font-bold text-lg sm:text-xl">
@@ -75,7 +76,7 @@ export default function MandiriPage() {
               <div>
                 <Link
                   href={track.href}
-                  className="inline-block bg-ub-blue text-white px-4 py-2.5 rounded-[9px] no-underline font-bold text-sm sm:text-base hover:opacity-95"
+                  className="inline-block bg-navy text-white border-2 border-navy px-4 py-2 rounded-full no-underline font-bold text-xs sm:text-sm hover:opacity-90"
                 >
                   {track.cta}
                 </Link>
@@ -84,7 +85,7 @@ export default function MandiriPage() {
           ))}
         </div>
 
-        <div className="mt-8 bg-white border border-[#e1e9ef] rounded-2xl p-5 sm:p-6 shadow-[0_8px_25px_#102a430b]">
+        <div className="mt-8 card-brutal bg-white rounded-2xl p-5 sm:p-6">
           <h2 className="mt-0 mb-3 text-navy font-bold text-lg sm:text-xl">
             Hal yang wajib diperiksa di semua jalur mandiri
           </h2>

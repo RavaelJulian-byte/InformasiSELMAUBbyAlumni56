@@ -1,0 +1,217 @@
+"use client";
+
+import { useEffect, useRef, useState, type ReactNode } from "react";
+
+const MILESTONES = [
+  {
+    date: "2027-01-04",
+    title: "Pengisian PDSS dibuka",
+    range: "4 Januari sampai 1 Februari 2027",
+    note: "Diisi sekolah. Tanyakan ke guru BK, ya.",
+  },
+  {
+    date: "2027-02-02",
+    title: "Pendaftaran SNBP dibuka",
+    range: "2 sampai 16 Februari 2027",
+    note: "Pastikan akun SNPMB dan pilihan prodi sudah final.",
+  },
+  {
+    date: "2027-03-29",
+    title: "Pendaftaran UTBK-SNBT dibuka",
+    range: "29 Maret sampai 5 April 2027",
+    note: "Pembayaran biaya UTBK paling lambat 6 April 2027.",
+  },
+  {
+    date: "2027-04-20",
+    title: "Pelaksanaan UTBK",
+    range: "20 sampai 29 April 2027",
+    note: "Ikuti jadwal dan lokasi sesuai kartu peserta.",
+  },
+  {
+    date: "2027-06-01",
+    title: "Pengumuman UTBK-SNBT",
+    range: "1 Juni 2027",
+    note: "Cek hasil seleksi di portal resmi SNPMB.",
+  },
+];
+
+function getNextMilestone() {
+  const now = new Date();
+  const todayUtc = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+  for (const m of MILESTONES) {
+    const [y, mo, d] = m.date.split("-").map(Number);
+    const targetUtc = Date.UTC(y, mo - 1, d);
+    const diffDays = Math.ceil((targetUtc - todayUtc) / 86_400_000);
+    if (diffDays >= 0) return { ...m, days: diffDays };
+  }
+  return { ...MILESTONES[MILESTONES.length - 1], days: 0 };
+}
+
+export function CountdownCard() {
+  const [milestone, setMilestone] = useState(() => ({
+    ...MILESTONES[0],
+    days: 12,
+  }));
+
+  useEffect(() => {
+    setMilestone(getNextMilestone());
+  }, []);
+
+  return (
+    <div className="relative mx-auto w-full max-w-[340px] pt-6">
+      {/* Floating cloud & paper plane */}
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 84 42"
+        className="w-16 sm:w-20 absolute top-0 left-3 text-white animate-float pointer-events-none"
+      >
+        <path
+          d="M18 34h46c7 0 12-5 12-11 0-5.5-4-10-9.5-10.8C64.5 6 58.5 2 51.5 2c-6.5 0-12 3.8-14.3 9.3C35 10 32.2 9.5 29.5 9.5c-7.5 0-13.5 6-13.5 13.5 0 .7.1 1.4.2 2C11.5 25.8 8 29.5 8 34h10z"
+          fill="white"
+          stroke="#102a43"
+          strokeWidth="2.5"
+          strokeLinejoin="round"
+        />
+      </svg>
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 72 48"
+        className="w-14 sm:w-16 absolute -top-1 right-2 animate-float pointer-events-none"
+        style={{ animationDelay: "0.8s" }}
+      >
+        <polygon
+          points="4,24 68,6 44,44 33,28"
+          fill="white"
+          stroke="#102a43"
+          strokeWidth="2.5"
+          strokeLinejoin="round"
+        />
+        <line x1="33" y1="28" x2="68" y2="6" stroke="#102a43" strokeWidth="2.5" />
+      </svg>
+
+      <div className="bg-gold border-2 border-navy rounded-2xl p-5 sm:p-6 shadow-[6px_6px_0_#102a43] rotate-[1.5deg] hover:rotate-0 transition-transform duration-300">
+        <p className="text-xs sm:text-sm font-bold text-navy m-0">{milestone.title}</p>
+        <div className="text-5xl sm:text-6xl font-black text-navy leading-none my-2 tabular-nums">
+          {milestone.days}
+          <span className="sm:hidden text-2xl font-extrabold ml-2">hari lagi</span>
+        </div>
+        <p className="hidden sm:block text-xl font-extrabold text-navy m-0 mb-3">
+          {milestone.days === 0 ? "hari ini!" : "hari lagi"}
+        </p>
+        <div className="border-t-2 border-dashed border-navy/50 pt-3 mt-3 text-xs sm:text-sm text-navy">
+          <b className="block">{milestone.range}</b>
+          <span>{milestone.note}</span>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+const FAQ_ITEMS = [
+  {
+    q: "Apa bedanya SNBP, SNBT, dan Mandiri?",
+    a: "SNBP menilai rapor dan/atau prestasi. SNBT memakai hasil UTBK. Mandiri UB diadakan oleh UB sendiri dengan beberapa skema.",
+  },
+  {
+    q: "Kenapa jadwal SMUB masih “perkiraan”?",
+    a: "Jadwal itu dikira-kira dari tahun 2026. Cek SELMA UB untuk tanggal resminya.",
+  },
+  {
+    q: "UKT saya nanti masuk kelompok berapa?",
+    a: "Kelompok UKT ditetapkan UB setelah verifikasi. UKT juga berbeda dari IPI.",
+  },
+  {
+    q: "Ini website resmi UB?",
+    a: "Bukan. Ini website independen buatan alumni SMA Negeri 1 Ngawi Angkatan 56.",
+  },
+];
+
+export function FaqAccordion() {
+  const [openIndex, setOpenIndex] = useState<number | null>(0);
+
+  return (
+    <div className="space-y-3 max-w-[780px] mx-auto">
+      {FAQ_ITEMS.map((item, idx) => {
+        const isOpen = openIndex === idx;
+        return (
+          <div
+            key={item.q}
+            className="bg-cream border-2 border-navy rounded-2xl shadow-[3px_3px_0_#102a43] overflow-hidden"
+          >
+            <button
+              type="button"
+              aria-expanded={isOpen}
+              onClick={() => setOpenIndex(isOpen ? null : idx)}
+              className="w-full text-left px-4 py-3.5 sm:px-5 sm:py-4 font-bold text-sm sm:text-base text-navy flex items-center gap-2.5 cursor-pointer bg-transparent hover:bg-white/60 transition-colors"
+            >
+              <span
+                aria-hidden="true"
+                className={`text-xs transition-transform duration-200 inline-block ${
+                  isOpen ? "rotate-90" : ""
+                }`}
+              >
+                ▶
+              </span>
+              <span>{item.q}</span>
+            </button>
+            <div
+              className={`grid transition-[grid-template-rows] duration-200 ease-out ${
+                isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
+              }`}
+            >
+              <div className="overflow-hidden">
+                <p className="px-4 pb-4 sm:px-5 sm:pb-4 pt-0 m-0 text-xs sm:text-sm md:text-base text-navy/90">
+                  {item.a}
+                </p>
+              </div>
+            </div>
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
+export function Reveal({
+  children,
+  className = "",
+  delayMs = 0,
+}: {
+  children: ReactNode;
+  className?: string;
+  delayMs?: number;
+}) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [visible, setVisible] = useState(false);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || typeof IntersectionObserver === "undefined") {
+      setVisible(true);
+      return;
+    }
+    const obs = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setVisible(true);
+          obs.disconnect();
+        }
+      },
+      { threshold: 0.08 }
+    );
+    obs.observe(el);
+    return () => obs.disconnect();
+  }, []);
+
+  return (
+    <div
+      ref={ref}
+      style={{ transitionDelay: `${delayMs}ms` }}
+      className={`transition-all duration-500 ease-out motion-reduce:transition-none motion-reduce:opacity-100 motion-reduce:translate-y-0 ${
+        visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
+      } ${className}`}
+    >
+      {children}
+    </div>
+  );
+}

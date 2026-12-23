@@ -3,51 +3,103 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
-const navItems = [
+const desktopNav = [
   { href: "/", label: "Beranda" },
   { href: "/timeline", label: "Timeline" },
-  { href: "/snbp", label: "SNBP" },
-  { href: "/snbt", label: "SNBT" },
-  { href: "/mandiri", label: "Mandiri UB" },
-  { href: "/kuota", label: "Daya Tampung" },
+  { href: "/mandiri", label: "Jalur Seleksi" },
+  { href: "/kuota", label: "Daya Tampung & UKT" },
+];
+
+const mobileNav = [
+  { href: "/", label: "Beranda" },
+  { href: "/timeline", label: "Timeline" },
+  { href: "/kuota", label: "Kuota" },
   { href: "/ukt", label: "UKT" },
 ];
 
 export function Header() {
   const pathname = usePathname().replace(/\/$/, "") || "/";
 
-  return (
-    <header className="bg-navy text-white px-4 py-3.5 sm:px-6 md:px-10 lg:px-12">
-      <div className="max-w-[1120px] mx-auto flex flex-col sm:flex-row sm:justify-between sm:items-center gap-3 sm:gap-5">
-        <Link
-          href="/"
-          className="font-extrabold tracking-[0.04em] text-sm sm:text-base text-white no-underline shrink-0"
-        >
-          PANDUAN MASUK UB
-        </Link>
-        <nav className="flex flex-wrap items-center gap-x-3 gap-y-1.5 sm:gap-x-4 md:gap-x-5 lg:gap-x-6">
-          {navItems.map((item) => {
-            const isActive =
-              item.href === "/"
-                ? pathname === "/"
-                : pathname === item.href ||
-                  (item.href === "/mandiri" && pathname.startsWith("/mandiri-"));
+  const isNavActive = (href: string) => {
+    if (href === "/") return pathname === "/";
+    if (href === "/mandiri") {
+      return pathname === "/mandiri" || pathname.startsWith("/mandiri-") || pathname === "/snbp" || pathname === "/snbt";
+    }
+    if (href === "/kuota") return pathname === "/kuota" || pathname === "/ukt";
+    return pathname === href;
+  };
 
-            return (
-              <Link
-                key={item.href}
-                href={item.href}
-                aria-current={isActive ? "page" : undefined}
-                className={`text-white no-underline hover:underline text-xs sm:text-sm md:text-[0.94rem] py-0.5 ${
-                  isActive ? "underline underline-offset-4 font-semibold" : ""
-                }`}
-              >
-                {item.label}
-              </Link>
-            );
-          })}
-        </nav>
-      </div>
-    </header>
+  const bgClass =
+    pathname === "/kuota"
+      ? "bg-gold"
+      : pathname === "/ukt"
+        ? "bg-pink-soft"
+        : pathname === "/" || pathname === "/timeline"
+          ? "bg-sky-hero"
+          : "bg-cream border-b-2 border-navy";
+
+  return (
+    <>
+      <header className={`${bgClass} text-navy px-4 py-3.5 sm:px-6 md:px-10 lg:px-12`}>
+        <div className="max-w-[1120px] mx-auto flex items-center justify-between gap-4">
+          <Link href="/" className="flex items-center gap-2.5 no-underline shrink-0 group">
+            <span className="w-9 h-9 rounded-full bg-gold border-2 border-navy flex items-center justify-center font-extrabold text-xs text-navy shadow-[2px_2px_0_#102a43] group-hover:scale-105 transition-transform">
+              UB
+            </span>
+            <span className="leading-tight">
+              <span className="block font-extrabold text-sm sm:text-base text-navy">
+                Panduan Masuk UB
+              </span>
+              <span className="hidden sm:block text-[11px] text-muted font-medium">
+                Universitas Brawijaya, Malang
+              </span>
+            </span>
+          </Link>
+
+          <nav
+            aria-label="Navigasi utama"
+            className="hidden sm:flex items-center gap-1 bg-white border-2 border-navy rounded-full p-1 shadow-[2px_2px_0_#102a43]"
+          >
+            {desktopNav.map((item) => {
+              const active = isNavActive(item.href);
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  aria-current={active ? "page" : undefined}
+                  className={`px-3 md:px-4 py-1.5 rounded-full text-xs md:text-sm font-semibold no-underline transition-colors ${
+                    active ? "bg-gold text-navy" : "text-navy hover:bg-cream"
+                  }`}
+                >
+                  {item.label}
+                </Link>
+              );
+            })}
+          </nav>
+        </div>
+      </header>
+
+      {/* Mobile bottom navigation bar */}
+      <nav
+        aria-label="Navigasi bawah mobile"
+        className="sm:hidden fixed bottom-0 inset-x-0 z-40 bg-white border-t-2 border-navy px-2 py-2 flex items-center justify-around shadow-[0_-3px_10px_rgba(16,42,67,0.08)]"
+      >
+        {mobileNav.map((item) => {
+          const active = pathname === item.href;
+          return (
+            <Link
+              key={item.href}
+              href={item.href}
+              aria-current={active ? "page" : undefined}
+              className={`px-3.5 py-1.5 rounded-full text-xs font-bold no-underline transition-colors ${
+                active ? "bg-gold text-navy border-2 border-navy" : "text-navy"
+              }`}
+            >
+              {item.label}
+            </Link>
+          );
+        })}
+      </nav>
+    </>
   );
 }

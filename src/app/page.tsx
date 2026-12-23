@@ -1,199 +1,414 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Footer, Notice, RefsBox } from "@/components/ui";
+import { CountdownCard, FaqAccordion, Reveal } from "@/components/HomeInteractive";
+import { Footer } from "@/components/ui";
 
 export const metadata: Metadata = {
   title: "Beranda",
   description: "Panduan informasi penerimaan mahasiswa baru Universitas Brawijaya.",
 };
 
+const TICKER_TEXT =
+  "UNIVERSITAS BRAWIJAYA ★ MALANG ★ SNBP ★ UTBK-SNBT ★ MANDIRI UB ★ DAYA TAMPUNG ★ UKT ★ ";
+
 export default function HomePage() {
   return (
     <>
-      <section className="bg-[linear-gradient(125deg,#102a43,#176b87)] text-white px-5 py-12 sm:px-8 sm:py-14 md:px-12 md:py-16 lg:px-[7vw] lg:py-[70px]">
-        <div className="max-w-[1120px] mx-auto">
-          <span className="inline-block bg-[#e2f1f3] text-[#14536a] rounded-full px-2.5 py-1 text-xs sm:text-[0.82rem] font-bold">
-            Panduan calon mahasiswa
-          </span>
-          <h1 className="mt-3 mb-4 text-3xl sm:text-4xl md:text-5xl lg:text-[3.6rem] font-bold leading-[1.12] max-w-[850px]">
-            Persiapkan langkahmu menuju Universitas Brawijaya.
-          </h1>
-          <p className="max-w-[760px] text-[#e5f3f7] text-sm sm:text-base md:text-lg mb-6">
-            Ringkasan jalur seleksi, jadwal penting, persyaratan, dan daya tampung untuk membantu siswa SMA/SMK/MA memahami proses penerimaan mahasiswa baru UB.
-          </p>
-          <div className="flex flex-wrap gap-2.5 sm:gap-3">
-            <Link
-              href="/timeline"
-              className="inline-block bg-white text-ub-blue border border-[#cbdde6] px-4 py-2.5 rounded-[9px] no-underline font-bold text-sm sm:text-base hover:bg-[#f0f7f9]"
-            >
-              Lihat timeline seleksi
-            </Link>
-            <Link
-              href="/kuota"
-              className="inline-block bg-transparent text-white border border-white/60 px-4 py-2.5 rounded-[9px] no-underline font-bold text-sm sm:text-base hover:bg-white/10"
-            >
-              Eksplorasi jurusan &amp; kuota
-            </Link>
+      {/* Hero Section */}
+      <section className="bg-sky-hero text-navy overflow-hidden">
+        <div className="max-w-[1120px] mx-auto px-4 pt-6 pb-8 sm:px-6 sm:pt-10 md:px-10 lg:px-12 grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+          <div className="md:col-span-7">
+            <span className="font-hand text-sm sm:text-base text-navy inline-block mb-2">
+              buat kamu yang lagi ngincer Brawijaya ☆
+            </span>
+            <h1 className="m-0 text-3xl sm:text-4xl md:text-5xl lg:text-[3.35rem] font-black leading-[1.08] tracking-tight text-navy">
+              Pengen kuliah di UB? Cek dulu{" "}
+              <span className="relative inline-block">
+                jalannya di sini.
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 260 14"
+                  preserveAspectRatio="none"
+                  className="absolute left-0 -bottom-1.5 w-full h-3 text-coral pointer-events-none"
+                >
+                  <path
+                    d="M2 9 Q 45 2, 90 8 T 180 7 T 258 8"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="4"
+                    strokeLinecap="round"
+                  />
+                </svg>
+              </span>
+            </h1>
+            <p className="mt-5 mb-6 max-w-[560px] text-sm sm:text-base md:text-lg text-navy/90">
+              Jadwal daftar, pilihan jalur, kuota jurusan, sampai UKT sudah dikumpulin kakak-kakak alumni, jadi kamu nggak perlu buka banyak tab.
+            </p>
+            <div className="flex flex-col sm:flex-row flex-wrap gap-3">
+              <Link
+                href="/timeline"
+                className="inline-block text-center bg-navy text-white px-5 py-2.5 rounded-full no-underline font-bold text-sm sm:text-base border-2 border-navy shadow-[3px_3px_0_#f78c6b] hover:-translate-y-0.5 transition-transform"
+              >
+                Lihat timeline seleksi
+              </Link>
+              <Link
+                href="/kuota"
+                className="inline-block text-center bg-white text-navy px-5 py-2.5 rounded-full no-underline font-bold text-sm sm:text-base border-2 border-navy shadow-[3px_3px_0_#102a43] hover:-translate-y-0.5 transition-transform"
+              >
+                Cari jurusan &amp; kuota
+              </Link>
+            </div>
+          </div>
+
+          <div className="md:col-span-5">
+            <CountdownCard />
+          </div>
+        </div>
+
+        {/* Ngawi -> Rektorat UB Illustrated Scene (hidden on very small mobile to match clean mobile view) */}
+        <div className="hidden sm:block max-w-[1120px] mx-auto px-4 sm:px-6 md:px-10 lg:px-12 mt-4">
+          <svg
+            role="img"
+            aria-label="Ilustrasi perjalanan siswa dari Ngawi menuju Gedung Rektorat Universitas Brawijaya"
+            viewBox="0 0 1100 185"
+            className="w-full h-auto block"
+          >
+            {/* Ground */}
+            <rect x="0" y="150" width="1100" height="35" fill="#7ec850" stroke="#102a43" strokeWidth="3" />
+            {/* Dotted path */}
+            <path
+              d="M 120 167 Q 450 162, 860 167"
+              fill="none"
+              stroke="#fdf9ef"
+              strokeWidth="4"
+              strokeDasharray="8 8"
+            />
+            {/* Ngawi sign & house */}
+            <rect x="92" y="45" width="76" height="28" rx="8" fill="#ffd447" stroke="#102a43" strokeWidth="2.5" />
+            <text x="130" y="64" textAnchor="middle" fontSize="14" fontWeight="800" fill="#102a43">
+              Ngawi
+            </text>
+            <polygon points="80,112 130,78 180,112" fill="#f78c6b" stroke="#102a43" strokeWidth="2.5" strokeLinejoin="round" />
+            <rect x="92" y="112" width="76" height="44" fill="#fdf9ef" stroke="#102a43" strokeWidth="2.5" />
+            <rect x="121" y="128" width="18" height="28" fill="#176b87" stroke="#102a43" strokeWidth="2" />
+            <rect x="100" y="122" width="14" height="14" fill="#b7dffb" stroke="#102a43" strokeWidth="2" />
+            <rect x="146" y="122" width="14" height="14" fill="#b7dffb" stroke="#102a43" strokeWidth="2" />
+
+            {/* Trees */}
+            {[42, 195, 420, 745, 780, 965].map((cx, i) => (
+              <g key={cx}>
+                <line x1={cx} y1="135" x2={cx} y2="155" stroke="#102a43" strokeWidth="3" />
+                <circle
+                  cx={cx}
+                  cy={i % 2 === 0 ? 124 : 120}
+                  r={i % 2 === 0 ? 16 : 20}
+                  fill="#439a55"
+                  stroke="#102a43"
+                  strokeWidth="2.5"
+                />
+              </g>
+            ))}
+
+            {/* Walking student ("kamu") */}
+            <g className="animate-walk">
+              <ellipse cx="282" cy="70" rx="22" ry="11" fill="white" stroke="#102a43" strokeWidth="2" />
+              <text x="282" y="74" textAnchor="middle" fontSize="11" fontWeight="700" fill="#102a43">
+                kamu
+              </text>
+              {/* Backpack */}
+              <rect x="255" y="110" width="12" height="20" rx="4" fill="#f78c6b" stroke="#102a43" strokeWidth="2" />
+              {/* Head */}
+              <circle cx="274" cy="98" r="9" fill="#ffd447" stroke="#102a43" strokeWidth="2" />
+              {/* Torso */}
+              <rect x="266" y="108" width="16" height="24" rx="4" fill="#176b87" stroke="#102a43" strokeWidth="2" />
+              {/* Legs */}
+              <line x1="270" y1="132" x2="265" y2="152" stroke="#102a43" strokeWidth="3" strokeLinecap="round" />
+              <line x1="278" y1="132" x2="285" y2="152" stroke="#102a43" strokeWidth="3" strokeLinecap="round" />
+            </g>
+
+            {/* Rektorat UB */}
+            <g>
+              {/* Roof tiers */}
+              <line x1="870" y1="14" x2="870" y2="30" stroke="#102a43" strokeWidth="2.5" />
+              <line x1="862" y1="20" x2="878" y2="20" stroke="#102a43" strokeWidth="2.5" />
+              <polygon points="870,28 820,56 920,56" fill="#102a43" />
+              <polygon points="870,46 802,74 938,74" fill="#102a43" />
+              <polygon points="870,64 784,92 956,92" fill="#102a43" />
+              {/* Building body */}
+              <rect x="795" y="92" width="150" height="64" fill="#fdf9ef" stroke="#102a43" strokeWidth="2.5" />
+              <rect x="812" y="98" width="116" height="22" fill="white" stroke="#102a43" strokeWidth="2" />
+              <text x="870" y="108" textAnchor="middle" fontSize="8.5" fontWeight="800" fill="#102a43">
+                REKTORAT
+              </text>
+              <text x="870" y="117" textAnchor="middle" fontSize="7.5" fontWeight="700" fill="#102a43">
+                UNIVERSITAS BRAWIJAYA
+              </text>
+              {/* Pillars & door */}
+              <rect x="844" y="128" width="52" height="28" fill="#102a43" />
+              <rect x="854" y="132" width="12" height="24" fill="#b7dffb" />
+              <rect x="874" y="132" width="12" height="24" fill="#b7dffb" />
+              {/* Flag */}
+              <line x1="1015" y1="88" x2="1015" y2="155" stroke="#102a43" strokeWidth="2.5" />
+              <g className="animate-flag" style={{ transformOrigin: "1015px 96px" }}>
+                <rect x="1015" y="88" width="32" height="10" fill="#e63946" stroke="#102a43" strokeWidth="1.5" />
+                <rect x="1015" y="98" width="32" height="10" fill="#ffffff" stroke="#102a43" strokeWidth="1.5" />
+              </g>
+              <text x="945" y="168" fontSize="11" fontWeight="900" fill="#102a43">
+                UB
+              </text>
+            </g>
+          </svg>
+        </div>
+
+        {/* Continuous Marquee Ticker */}
+        <div className="bg-navy text-white py-2 overflow-hidden border-y-2 border-navy">
+          <div className="animate-marquee text-xs sm:text-sm font-extrabold tracking-wider">
+            <span className="px-2">{TICKER_TEXT.repeat(3)}</span>
+            <span className="px-2" aria-hidden="true">{TICKER_TEXT.repeat(3)}</span>
           </div>
         </div>
       </section>
 
-      <main className="max-w-[1120px] mx-auto px-4 py-7 sm:px-6 sm:py-9 md:px-8 md:py-11">
-        <Notice>
-          <b>Catatan pembaruan:</b> Informasi di website ini memadukan data resmi UB dan SNPMB Tahun 2026 dan 2027. Selalu cek laman resmi penyelenggara untuk pembaruan terbaru.
-        </Notice>
+      <main className="max-w-[1120px] mx-auto px-4 py-10 sm:px-6 sm:py-12 md:px-10">
+        {/* Polaroid Section */}
+        <Reveal>
+          <section className="mb-14">
+            <span className="font-hand text-sm sm:text-base text-muted block">
+              Jalan Veteran, Malang
+            </span>
+            <h2 className="mt-1 mb-6 text-navy font-extrabold text-2xl sm:text-3xl">
+              Kenalan dulu sama Universitas Brawijaya
+            </h2>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
+              {[
+                { label: "Foto Gedung Rektorat", caption: "gedung rektorat", bg: "bg-sky-hero", rot: "-rotate-1" },
+                { label: "Foto gerbang UB", caption: "pintu gerbang impian", bg: "bg-gold", rot: "rotate-1" },
+                { label: "Foto alumni di UB", caption: "kakak kelasmu di sini", bg: "bg-pink-soft", rot: "-rotate-1" },
+              ].map((card) => (
+                <div
+                  key={card.caption}
+                  className={`bg-white border-2 border-navy p-3.5 pb-4 shadow-[4px_4px_0_#102a43] ${card.rot} hover:rotate-0 hover:-translate-y-1 transition-all`}
+                >
+                  <div
+                    className={`${card.bg} aspect-[4/3] flex items-center justify-center text-xs sm:text-sm font-semibold text-navy/80 border border-navy/20`}
+                  >
+                    {card.label}
+                  </div>
+                  <p className="font-hand text-center text-sm sm:text-base text-navy mt-3 mb-0">
+                    {card.caption}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </section>
+        </Reveal>
 
-        <h2 className="mt-7 mb-4 text-navy font-bold text-xl sm:text-2xl">
-          Masih bingung pilih jurusan? Mulai dari sini
-        </h2>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-[18px]">
-          <div className="bg-white border border-[#e1e9ef] rounded-2xl p-5 shadow-[0_8px_25px_#102a430b]">
-            <h3 className="mt-0 mb-2 text-navy font-bold text-base sm:text-lg">
-              1. Filter per Fakultas &amp; Kuota
-            </h3>
-            <p className="text-sm sm:text-base mb-3">
-              Saring prodi berdasarkan fakultas, jenjang (S1/D3/D4), lalu urutkan dari kuota terbanyak.
+        {/* Langkah 1 */}
+        <Reveal delayMs={60}>
+          <section className="mb-14">
+            <h2 className="mt-0 mb-6 text-navy font-extrabold text-2xl sm:text-3xl">
+              ☆ Langkah 1: tentukan jurusan incaranmu
+            </h2>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+              <div className="bg-mint border-2 border-navy rounded-2xl p-5 shadow-[4px_4px_0_#102a43] md:-rotate-1 hover:rotate-0 transition-transform">
+                <span className="font-hand text-sm text-navy block">pertama</span>
+                <h3 className="mt-1 mb-2 text-navy font-extrabold text-lg">
+                  Saring per fakultas &amp; kuota
+                </h3>
+                <p className="text-sm mb-4">
+                  Pilih fakultas dan jenjang (S1/D3/D4), lalu urutkan dari kuota terbanyak.
+                </p>
+                <Link href="/kuota" className="text-sm font-extrabold underline">
+                  Buka daya tampung
+                </Link>
+              </div>
+
+              <div className="bg-pink-soft border-2 border-navy rounded-2xl p-5 shadow-[4px_4px_0_#102a43] md:rotate-1 hover:rotate-0 transition-transform">
+                <span className="font-hand text-sm text-navy block">terus</span>
+                <h3 className="mt-1 mb-2 text-navy font-extrabold text-lg">
+                  Intip rentang UKT
+                </h3>
+                <p className="text-sm mb-4">
+                  Bandingkan UKT Kelompok 1 sampai 8 antar jurusan sebelum menentukan pilihan.
+                </p>
+                <Link href="/ukt" className="text-sm font-extrabold underline">
+                  Buka daftar UKT
+                </Link>
+              </div>
+
+              <div className="bg-lavender border-2 border-navy rounded-2xl p-5 shadow-[4px_4px_0_#102a43] md:-rotate-1 hover:rotate-0 transition-transform">
+                <span className="font-hand text-sm text-navy block">jangan lupa</span>
+                <h3 className="mt-1 mb-2 text-navy font-extrabold text-lg">
+                  Cek syarat khusus prodi
+                </h3>
+                <p className="text-sm mb-4">
+                  Ada prodi yang minta bebas buta warna atau portofolio seni/olahraga.
+                </p>
+                <a
+                  href="https://selma.ub.ac.id/program-studi-sarjana-universitas-brawijaya/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-sm font-extrabold underline"
+                >
+                  Cek syarat di SELMA
+                </a>
+              </div>
+            </div>
+          </section>
+        </Reveal>
+
+        {/* Langkah 2 */}
+        <Reveal delayMs={80}>
+          <section className="mb-14">
+            <h2 className="mt-0 mb-6 text-navy font-extrabold text-2xl sm:text-3xl">
+              Langkah 2: pilih pintu masukmu
+            </h2>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              {[
+                {
+                  eyebrow: "pintu prestasi",
+                  title: "SNBP",
+                  desc: "Dinilai dari rapor dan/atau prestasi, untuk siswa eligible dengan data PDSS.",
+                  cta: "Pelajari SNBP",
+                  href: "/snbp",
+                  bg: "bg-coral",
+                },
+                {
+                  eyebrow: "pintu tes",
+                  title: "SNBT",
+                  desc: "Seleksi nasional berdasarkan hasil UTBK. Waktunya adu latihan soal.",
+                  cta: "Pelajari SNBT",
+                  href: "/snbt",
+                  bg: "bg-sky-hero",
+                },
+                {
+                  eyebrow: "pintu kampus",
+                  title: "Mandiri UB",
+                  desc: "Prestasi, rapor, nilai UTBK, disabilitas, IUP, dan vokasi/PSDKU.",
+                  cta: "Lihat jalur mandiri",
+                  href: "/mandiri",
+                  bg: "bg-gold",
+                },
+              ].map((door) => (
+                <article
+                  key={door.href}
+                  className={`${door.bg} border-2 border-navy rounded-t-[180px] rounded-b-2xl px-6 pt-12 pb-7 text-center shadow-[4px_4px_0_#102a43] hover:-translate-y-1.5 transition-transform flex flex-col justify-between items-center`}
+                >
+                  <div>
+                    <span className="font-hand text-sm text-navy block">{door.eyebrow}</span>
+                    <h3 className="mt-1 mb-2 text-navy font-black text-2xl">{door.title}</h3>
+                    <p className="text-sm text-navy/90 mb-5 max-w-[260px] mx-auto">{door.desc}</p>
+                  </div>
+                  <Link
+                    href={door.href}
+                    className="inline-block bg-white text-navy border-2 border-navy px-5 py-2 rounded-full no-underline font-bold text-xs sm:text-sm shadow-[2px_2px_0_#102a43] hover:bg-cream"
+                  >
+                    {door.cta}
+                  </Link>
+                </article>
+              ))}
+            </div>
+          </section>
+        </Reveal>
+
+        {/* Langkah 3 */}
+        <Reveal delayMs={100}>
+          <section className="mb-10">
+            <h2 className="mt-0 mb-6 text-navy font-extrabold text-2xl sm:text-3xl">
+              Langkah 3: lingkari tanggalnya
+            </h2>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+              <div className="bg-white border-2 border-navy rounded-2xl p-5 shadow-[4px_4px_0_#102a43] text-sm space-y-3">
+                <span className="inline-block bg-coral text-navy border border-navy rounded-full px-3 py-0.5 text-xs font-extrabold">
+                  SNBP 2027
+                </span>
+                <p className="m-0"><b>4 Jan – 1 Feb 2027</b><br />Pengisian PDSS oleh sekolah</p>
+                <p className="m-0"><b>2 – 16 Februari 2027</b><br />Pendaftaran SNBP</p>
+                <p className="m-0"><b>30 Maret 2027</b><br />Pengumuman SNBP</p>
+              </div>
+
+              <div className="bg-white border-2 border-navy rounded-2xl p-5 shadow-[4px_4px_0_#102a43] text-sm space-y-3">
+                <span className="inline-block bg-sky-hero text-navy border border-navy rounded-full px-3 py-0.5 text-xs font-extrabold">
+                  UTBK-SNBT 2027
+                </span>
+                <p className="m-0"><b>29 Maret – 5 April 2027</b><br />Pendaftaran UTBK-SNBT</p>
+                <p className="m-0"><b>20 – 29 April 2027</b><br />Pelaksanaan UTBK</p>
+                <p className="m-0"><b>1 Juni 2027</b><br />Pengumuman SNBT</p>
+              </div>
+
+              <div className="bg-white border-2 border-dashed border-navy rounded-2xl p-5 text-sm space-y-3">
+                <span className="inline-block bg-gold text-navy border border-navy rounded-full px-3 py-0.5 text-xs font-extrabold">
+                  SMUB (perkiraan dari 2026)
+                </span>
+                <p className="m-0"><b>Februari – Mei</b><br />IUP Intake I &amp; II</p>
+                <p className="m-0"><b>Mei – Juni</b><br />SMUB Rapor, Prestasi &amp; Disabilitas</p>
+                <p className="m-0"><b>Juni – Juli</b><br />SMUB Nilai UTBK &amp; Vokasi/PSDKU</p>
+              </div>
+            </div>
+            <p className="text-xs sm:text-sm text-muted mt-4">
+              Data memadukan publikasi resmi UB dan SNPMB 2026 dan 2027. Selalu cek{" "}
+              <a href="https://selma.ub.ac.id/" target="_blank" rel="noopener noreferrer" className="underline font-semibold">
+                SELMA UB
+              </a>{" "}
+              dan{" "}
+              <a href="https://snpmb.id/jadwal-penting" target="_blank" rel="noopener noreferrer" className="underline font-semibold">
+                jadwal SNPMB
+              </a>.
             </p>
-            <Link href="/kuota" className="text-sm sm:text-base font-bold underline">
-              Buka Daya Tampung →
-            </Link>
-          </div>
-          <div className="bg-white border border-[#e1e9ef] rounded-2xl p-5 shadow-[0_8px_25px_#102a430b]">
-            <h3 className="mt-0 mb-2 text-navy font-bold text-base sm:text-lg">
-              2. Cek Rentang Biaya UKT
-            </h3>
-            <p className="text-sm sm:text-base mb-3">
-              Bandingkan langsung kisaran UKT Kelompok 1–8 antar jurusan sebelum menentukan pilihan.
-            </p>
-            <Link href="/ukt" className="text-sm sm:text-base font-bold underline">
-              Buka Daftar UKT →
-            </Link>
-          </div>
-          <div className="bg-white border border-[#e1e9ef] rounded-2xl p-5 shadow-[0_8px_25px_#102a430b]">
-            <h3 className="mt-0 mb-2 text-navy font-bold text-base sm:text-lg">
-              3. Cek Syarat Khusus Prodi
-            </h3>
-            <p className="text-sm sm:text-base mb-3">
-              Beberapa prodi mensyaratkan bebas buta warna atau portofolio seni/olahraga. Pastikan sebelum memilih.
-            </p>
-            <a
-              href="https://selma.ub.ac.id/program-studi-sarjana-universitas-brawijaya/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-sm sm:text-base font-bold underline"
-            >
-              Cek Syarat Prodi SELMA →
-            </a>
-          </div>
-        </div>
-
-        <h2 className="mt-8 mb-4 text-navy font-bold text-xl sm:text-2xl">
-          Kenali jalur seleksi
-        </h2>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-[18px]">
-          <article className="bg-white border border-[#e1e9ef] rounded-2xl p-5 sm:p-[22px] shadow-[0_8px_25px_#102a430b] flex flex-col justify-between">
-            <div>
-              <span className="inline-block bg-[#e2f1f3] text-[#14536a] rounded-full px-2.5 py-1 text-xs sm:text-[0.82rem] font-bold">
-                Prestasi
-              </span>
-              <h3 className="mt-2.5 mb-2 text-navy font-bold text-lg sm:text-xl">SNBP</h3>
-              <p className="text-sm sm:text-base mb-4">
-                Seleksi berdasarkan rapor dan/atau prestasi, dengan ketentuan siswa eligible dan data PDSS.
-              </p>
-            </div>
-            <div>
-              <Link
-                href="/snbp"
-                className="inline-block bg-ub-blue text-white px-4 py-2.5 rounded-[9px] no-underline font-bold text-sm sm:text-base hover:opacity-95"
-              >
-                Informasi lebih lanjut
-              </Link>
-            </div>
-          </article>
-
-          <article className="bg-white border border-[#e1e9ef] rounded-2xl p-5 sm:p-[22px] shadow-[0_8px_25px_#102a430b] flex flex-col justify-between">
-            <div>
-              <span className="inline-block bg-[#e2f1f3] text-[#14536a] rounded-full px-2.5 py-1 text-xs sm:text-[0.82rem] font-bold">
-                Tes
-              </span>
-              <h3 className="mt-2.5 mb-2 text-navy font-bold text-lg sm:text-xl">SNBT</h3>
-              <p className="text-sm sm:text-base mb-4">
-                Seleksi nasional berdasarkan hasil UTBK.
-              </p>
-            </div>
-            <div>
-              <Link
-                href="/snbt"
-                className="inline-block bg-ub-blue text-white px-4 py-2.5 rounded-[9px] no-underline font-bold text-sm sm:text-base hover:opacity-95"
-              >
-                Informasi lebih lanjut
-              </Link>
-            </div>
-          </article>
-
-          <article className="bg-white border border-[#e1e9ef] rounded-2xl p-5 sm:p-[22px] shadow-[0_8px_25px_#102a430b] flex flex-col justify-between sm:col-span-2 lg:col-span-1">
-            <div>
-              <span className="inline-block bg-[#e2f1f3] text-[#14536a] rounded-full px-2.5 py-1 text-xs sm:text-[0.82rem] font-bold">
-                Seleksi UB
-              </span>
-              <h3 className="mt-2.5 mb-2 text-navy font-bold text-lg sm:text-xl">Mandiri UB</h3>
-              <p className="text-sm sm:text-base mb-4">
-                Jalur mandiri dengan skema prestasi, rapor, nilai UTBK, disabilitas, IUP, dan vokasi/PSDKU.
-              </p>
-            </div>
-            <div>
-              <Link
-                href="/mandiri"
-                className="inline-block bg-ub-blue text-white px-4 py-2.5 rounded-[9px] no-underline font-bold text-sm sm:text-base hover:opacity-95"
-              >
-                Lihat jalur mandiri
-              </Link>
-            </div>
-          </article>
-        </div>
-
-        <h2 className="mt-8 mb-4 text-navy font-bold text-xl sm:text-2xl">
-          Ringkasan jadwal 2027
-        </h2>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-[18px]">
-          <div className="bg-white border border-[#e1e9ef] rounded-2xl p-5 sm:p-[22px] shadow-[0_8px_25px_#102a430b] text-sm sm:text-base space-y-2.5">
-            <h3 className="mt-0 text-navy font-bold text-lg sm:text-xl">SNBP</h3>
-            <p className="m-0"><b>4 Jan–1 Feb 2027</b><br />Pengisian PDSS oleh Sekolah</p>
-            <p className="m-0"><b>2–16 Februari 2027</b><br />Pendaftaran SNBP</p>
-            <p className="m-0"><b>30 Maret 2027</b><br />Pengumuman SNBP</p>
-          </div>
-
-          <div className="bg-white border border-[#e1e9ef] rounded-2xl p-5 sm:p-[22px] shadow-[0_8px_25px_#102a430b] text-sm sm:text-base space-y-2.5">
-            <h3 className="mt-0 text-navy font-bold text-lg sm:text-xl">UTBK-SNBT</h3>
-            <p className="m-0"><b>29 Maret–5 April 2027</b><br />Pendaftaran UTBK-SNBT</p>
-            <p className="m-0"><b>20–29 April 2027</b><br />Pelaksanaan UTBK</p>
-            <p className="m-0"><b>1 Juni 2027</b><br />Pengumuman SNBT</p>
-          </div>
-
-          <div className="bg-white border border-[#e1e9ef] rounded-2xl p-5 sm:p-[22px] shadow-[0_8px_25px_#102a430b] text-sm sm:text-base space-y-2.5 md:col-span-2 lg:col-span-1">
-            <h3 className="mt-0 text-navy font-bold text-lg sm:text-xl">
-              SMUB (Perkiraan 2026)
-            </h3>
-            <p className="m-0"><b>Februari–Mei</b><br />IUP Intake I &amp; II</p>
-            <p className="m-0"><b>Mei–Juni</b><br />SMUB Rapor, Prestasi &amp; Disabilitas</p>
-            <p className="m-0"><b>Juni–Juli</b><br />SMUB Nilai UTBK &amp; Vokasi/PSDKU</p>
-          </div>
-        </div>
-
-        <p className="mt-4 text-sm sm:text-base">
-          <Link href="/timeline" className="font-bold underline hover:opacity-80">
-            Lihat rincian lengkap semua tanggal di Timeline 2027 →
-          </Link>
-        </p>
-
-        <RefsBox
-          title="Sumber utama"
-          items={[
-            { label: "SELMA UB", href: "https://selma.ub.ac.id/" },
-            { label: "Jadwal resmi SNPMB 2027", href: "https://snpmb.id/jadwal-penting" },
-          ]}
-        />
+          </section>
+        </Reveal>
       </main>
+
+      {/* FAQ Section */}
+      <section className="bg-lavender border-y-2 border-navy py-12 px-4 sm:px-6 md:px-10">
+        <div className="max-w-[1120px] mx-auto">
+          <div className="text-center mb-7">
+            <span className="font-hand text-sm sm:text-base text-navy block">
+              yang sering ditanyain
+            </span>
+            <h2 className="mt-1 mb-0 text-navy font-extrabold text-2xl sm:text-3xl">
+              Masih ada yang bikin bingung?
+            </h2>
+          </div>
+          <FaqAccordion />
+        </div>
+      </section>
+
+      {/* Bottom CTA Banner */}
+      <section className="max-w-[1120px] mx-auto px-4 pt-12 pb-2 sm:px-6 md:px-10">
+        <div className="bg-coral border-2 border-navy rounded-2xl p-6 sm:p-8 shadow-[6px_6px_0_#102a43] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <div>
+            <h2 className="m-0 text-navy font-black text-xl sm:text-2xl md:text-3xl leading-tight">
+              Udah siap? Gas, mulai dari tanggal pertama.
+            </h2>
+            <p className="mt-1.5 mb-0 text-xs sm:text-sm text-navy/90">
+              Simpan halaman ini biar gampang dibuka lagi.
+            </p>
+          </div>
+          <div className="flex items-center gap-4 shrink-0">
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 72 48"
+              className="w-12 hidden md:block animate-float"
+            >
+              <polygon
+                points="4,24 68,6 44,44 33,28"
+                fill="white"
+                stroke="#102a43"
+                strokeWidth="2.5"
+                strokeLinejoin="round"
+              />
+              <line x1="33" y1="28" x2="68" y2="6" stroke="#102a43" strokeWidth="2.5" />
+            </svg>
+            <Link
+              href="/timeline"
+              className="inline-block bg-navy text-white px-5 py-2.5 rounded-full no-underline font-bold text-sm hover:opacity-90 transition-opacity"
+            >
+              Buka timeline
+            </Link>
+          </div>
+        </div>
+      </section>
 
       <Footer />
     </>

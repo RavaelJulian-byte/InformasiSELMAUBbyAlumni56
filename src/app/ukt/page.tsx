@@ -14,14 +14,15 @@ export default function UktPage() {
   return (
     <>
       <PageHead
-        eyebrow="Informasi biaya pendidikan"
+        tone="pink"
+        eyebrow="informasi biaya pendidikan"
         title="Uang Kuliah Tunggal (UKT)"
         description="Cari program studi dan lihat rentang maupun nominal UKT untuk setiap kelompok pembayaran berdasarkan data yang dipublikasikan SELMA UB."
       />
 
-      <main className="max-w-[1120px] mx-auto px-4 py-7 sm:px-6 sm:py-9 md:px-8 md:py-11">
+      <main className="max-w-[1120px] mx-auto px-4 py-7 sm:px-6 sm:py-9 md:px-10 md:py-11">
         <Notice>
-          <b>Catatan penting:</b> Dataset ini mengacu pada Peraturan Rektor UB Nomor 118 Tahun 2025 (tarif mahasiswa baru 2026). Kelompok UKT ditetapkan UB setelah verifikasi, dan berbeda dari IPI.
+          Dataset ini mengacu pada Peraturan Rektor UB Nomor 118 Tahun 2025 (tarif mahasiswa baru 2026). Kelompok UKT ditetapkan UB setelah verifikasi, dan berbeda dari IPI.
         </Notice>
 
         <Suspense fallback={<p className="text-muted my-4">Memuat dataset UKT...</p>}>

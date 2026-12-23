@@ -135,16 +135,23 @@ export default async function MandiriDetailPage({
 
   return (
     <>
-      <PageHead eyebrow="Jalur Mandiri UB" title={page.title} description={page.description} />
-      <main className="max-w-[1120px] mx-auto px-4 py-7 sm:px-6 sm:py-9 md:px-8 md:py-11">
+      <PageHead
+        tone="gold"
+        backHref="/mandiri"
+        backLabel="Kembali ke pilihan jalur mandiri"
+        eyebrow="jalur Mandiri UB"
+        title={page.title}
+        description={page.description}
+      />
+      <main className="max-w-[1120px] mx-auto px-4 py-7 sm:px-6 sm:py-9 md:px-10 md:py-11">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
-          <div className="bg-white border border-[#e1e9ef] rounded-2xl p-5 sm:p-6 shadow-[0_8px_25px_#102a430b]">
+          <div className="card-brutal bg-white rounded-2xl p-5 sm:p-6">
             <h3 className="mt-0 mb-2.5 text-navy font-bold text-lg sm:text-xl">
               Jadwal dan biaya
             </h3>
             <p className="m-0 text-sm sm:text-base">{page.scheduleAndFee}</p>
           </div>
-          <div className="bg-white border border-[#e1e9ef] rounded-2xl p-5 sm:p-6 shadow-[0_8px_25px_#102a430b]">
+          <div className="card-brutal bg-white rounded-2xl p-5 sm:p-6">
             <h3 className="mt-0 mb-2.5 text-navy font-bold text-lg sm:text-xl">
               Persyaratan dan berkas
             </h3>
@@ -154,18 +161,18 @@ export default async function MandiriDetailPage({
 
         <div className="mt-6 flex flex-wrap items-center gap-2.5 sm:gap-3">
           <a
-            className="inline-block bg-ub-blue text-white px-4 py-2.5 rounded-[9px] no-underline font-bold text-sm sm:text-base hover:opacity-95"
+            className="inline-block bg-navy text-white border-2 border-navy px-5 py-2.5 rounded-full no-underline font-bold text-sm sm:text-base shadow-[3px_3px_0_#f78c6b] hover:-translate-y-0.5 transition-transform"
             href={page.selmaHref}
           >
             Buka pengumuman SELMA UB
           </a>
           <a
-            className="inline-block bg-white text-ub-blue border border-[#cbdde6] px-4 py-2.5 rounded-[9px] no-underline font-bold text-sm sm:text-base hover:bg-[#f0f7f9]"
+            className="inline-block bg-white text-navy border-2 border-navy px-5 py-2.5 rounded-full no-underline font-bold text-sm sm:text-base shadow-[3px_3px_0_#102a43] hover:-translate-y-0.5 transition-transform"
             href="https://admisi.ub.ac.id/"
           >
             Portal Admisi UB
           </a>
-          <Link href="/mandiri" className="text-sm sm:text-base underline hover:opacity-80 py-1.5">
+          <Link href="/mandiri" className="text-sm sm:text-base font-bold underline hover:opacity-80 py-1.5">
             Kembali ke pilihan jalur mandiri
           </Link>
         </div>

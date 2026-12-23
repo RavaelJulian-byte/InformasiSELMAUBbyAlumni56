@@ -10,14 +10,15 @@ export default function SnbpPage() {
   return (
     <>
       <PageHead
-        eyebrow="Jalur nasional berbasis prestasi"
+        tone="sky"
+        eyebrow="jalur nasional berbasis prestasi"
         title="SNBP 2027"
         description="Seleksi Nasional Berdasarkan Prestasi menggunakan rapor dan/atau prestasi nonakademik sesuai ketentuan SNPMB dan kebijakan program studi."
       />
 
-      <main className="max-w-[1120px] mx-auto px-4 py-7 sm:px-6 sm:py-9 md:px-8 md:py-11">
+      <main className="max-w-[1120px] mx-auto px-4 py-7 sm:px-6 sm:py-9 md:px-10 md:py-11">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-[18px]">
-          <div className="bg-white border border-[#e1e9ef] rounded-2xl p-5 sm:p-[22px] shadow-[0_8px_25px_#102a430b] text-sm sm:text-base space-y-2.5">
+          <div className="card-brutal bg-white rounded-2xl p-5 sm:p-[22px] text-sm sm:text-base space-y-2.5">
             <h3 className="mt-0 text-navy font-bold text-lg sm:text-xl">Jadwal</h3>
             <p className="m-0">Pengumuman kuota sekolah: <b>29 Desember 2026</b></p>
             <p className="m-0">Masa Sanggah: <b>29 Desember 2026-15 Januari 2027</b></p>
@@ -28,7 +29,7 @@ export default function SnbpPage() {
             <p className="m-0">Pengumuman: <b>30 Maret 2027</b></p>
           </div>
 
-          <div className="bg-white border border-[#e1e9ef] rounded-2xl p-5 sm:p-[22px] shadow-[0_8px_25px_#102a430b] text-sm sm:text-base">
+          <div className="card-brutal bg-white rounded-2xl p-5 sm:p-[22px] text-sm sm:text-base">
             <h3 className="mt-0 mb-2.5 text-navy font-bold text-lg sm:text-xl">Biaya</h3>
             <p className="m-0">Pendaftaran SNBP tidak dipungut biaya.</p>
           </div>
@@ -62,13 +63,13 @@ export default function SnbpPage() {
 
         <div className="mt-6 flex flex-wrap gap-2.5 sm:gap-3">
           <a
-            className="inline-block bg-ub-blue text-white px-4 py-2.5 rounded-[9px] no-underline font-bold text-sm sm:text-base hover:opacity-95"
+            className="inline-block bg-navy text-white border-2 border-navy px-5 py-2.5 rounded-full no-underline font-bold text-sm sm:text-base shadow-[3px_3px_0_#f78c6b] hover:-translate-y-0.5 transition-transform"
             href="https://portal.snpmb.id/"
           >
             Portal SNPMB
           </a>
           <a
-            className="inline-block bg-white text-ub-blue border border-[#cbdde6] px-4 py-2.5 rounded-[9px] no-underline font-bold text-sm sm:text-base hover:bg-[#f0f7f9]"
+            className="inline-block bg-white text-navy border-2 border-navy px-5 py-2.5 rounded-full no-underline font-bold text-sm sm:text-base shadow-[3px_3px_0_#102a43] hover:-translate-y-0.5 transition-transform"
             href="https://selma.ub.ac.id/jalur-masuk-nasional-prestasi/"
           >
             Informasi SNBP di SELMA UB

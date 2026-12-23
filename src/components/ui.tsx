@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { ReactNode } from "react";
 
 export interface RefLink {
@@ -10,21 +11,37 @@ export function PageHead({
   eyebrow,
   title,
   description,
+  tone = "sky",
+  backHref = "/",
+  backLabel = "Kembali ke Beranda",
 }: {
   eyebrow: string;
   title: string;
   description: string;
+  tone?: "sky" | "gold" | "pink" | "cream";
+  backHref?: string;
+  backLabel?: string;
 }) {
+  const bg =
+    tone === "gold"
+      ? "bg-gold"
+      : tone === "pink"
+        ? "bg-pink-soft"
+        : tone === "cream"
+          ? "bg-lavender"
+          : "bg-sky-hero";
+
   return (
-    <section className="bg-[#e7f2f5] px-4 py-8 sm:px-6 sm:py-10 md:px-10 md:py-11 lg:px-12 lg:py-12">
+    <section className={`${bg} border-b-2 border-navy px-4 py-8 sm:px-6 sm:py-10 md:px-10 md:py-11 lg:px-12`}>
       <div className="max-w-[1120px] mx-auto">
-        <span className="text-ub-blue font-extrabold uppercase tracking-[0.12em] text-[0.72rem] sm:text-xs block">
-          {eyebrow}
-        </span>
-        <h1 className="mt-1 mb-0 text-navy font-bold leading-tight text-2xl sm:text-3xl md:text-4xl lg:text-[2.5rem]">
+        <Link href={backHref} className="inline-block text-xs sm:text-sm font-bold underline mb-3 hover:opacity-80">
+          {backLabel}
+        </Link>
+        <span className="font-hand text-navy text-sm sm:text-base block">{eyebrow}</span>
+        <h1 className="mt-1 mb-0 text-navy font-extrabold leading-tight text-2xl sm:text-3xl md:text-4xl lg:text-[2.6rem]">
           {title}
         </h1>
-        <p className="mt-2.5 sm:mt-3 mb-0 max-w-[800px] text-sm sm:text-base">
+        <p className="mt-2.5 sm:mt-3 mb-0 max-w-[800px] text-sm sm:text-base text-navy/90">
           {description}
         </p>
       </div>
@@ -35,15 +52,18 @@ export function PageHead({
 export function Notice({
   children,
   className = "",
+  title = "baca ini dulu",
 }: {
   children: ReactNode;
   className?: string;
+  title?: string;
 }) {
   return (
     <div
-      className={`bg-[#fff7e7] border-l-4 border-gold px-4 py-3.5 sm:px-5 sm:py-4 rounded-lg text-sm sm:text-base ${className}`}
+      className={`bg-pink-soft border-2 border-navy rounded-2xl px-4 py-3.5 sm:px-5 sm:py-4 text-sm sm:text-base shadow-[3px_3px_0_#102a43] ${className}`}
     >
-      {children}
+      <span className="font-hand text-sm sm:text-base font-bold block mb-1">{title}</span>
+      <div>{children}</div>
     </div>
   );
 }
@@ -58,7 +78,7 @@ export function RefsBox({
   children?: ReactNode;
 }) {
   return (
-    <div className="bg-[#edf3f6] p-4 sm:p-5 rounded-xl text-xs sm:text-sm md:text-[0.92rem] mt-6">
+    <div className="bg-white border-2 border-navy p-4 sm:p-5 rounded-2xl text-xs sm:text-sm md:text-[0.92rem] mt-6 shadow-[3px_3px_0_#102a43]">
       <b>{title}</b>
       <ul className="list-disc pl-5 mt-2 mb-0 space-y-1.5">
         {items.map((item) => (
@@ -67,7 +87,7 @@ export function RefsBox({
               href={item.href}
               target={item.external ? "_blank" : undefined}
               rel={item.external ? "noopener noreferrer" : undefined}
-              className="underline hover:opacity-80 break-words"
+              className="underline hover:opacity-80 break-words font-medium"
             >
               {item.label}
             </a>
@@ -85,11 +105,49 @@ export function Footer({
   note?: string;
 }) {
   return (
-    <footer className="bg-navy text-white text-center px-4 py-6 sm:px-6 sm:py-7 md:py-8 mt-8 sm:mt-10 md:mt-12">
+    <footer className="bg-navy text-white px-4 pt-10 pb-24 sm:px-6 sm:py-10 md:py-12 mt-10">
       <div className="max-w-[1120px] mx-auto">
-        <b className="text-sm sm:text-base">Alumni SMA Negeri 1 Ngawi Angkatan 56</b>
-        <br />
-        <small className="text-[#d4e2ec] text-xs sm:text-sm">{note}</small>
+        <p className="font-hand text-lg sm:text-xl text-white m-0 mb-2">
+          semangat, sampai ketemu di Malang!
+        </p>
+        <p className="font-bold text-sm sm:text-base m-0">
+          Alumni SMA Negeri 1 Ngawi Angkatan 56
+        </p>
+        <p className="text-xs sm:text-sm text-[#cbd8e6] max-w-[600px] mt-1 mb-6">{note}</p>
+
+        <div className="border-t border-dashed border-white/30 pt-5 grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs sm:text-sm">
+          <div>
+            <b className="text-gold block mb-1">Catatan pembaruan</b>
+            <p className="text-[#cbd8e6] m-0 max-w-[460px]">
+              Informasi di website ini memadukan data resmi UB dan SNPMB Tahun 2026 dan 2027. Selalu cek laman resmi penyelenggara untuk pembaruan terbaru.
+            </p>
+          </div>
+          <div>
+            <b className="text-gold block mb-1">Sumber utama</b>
+            <ul className="list-none p-0 m-0 space-y-1">
+              <li>
+                <a
+                  href="https://selma.ub.ac.id/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-white underline hover:text-gold"
+                >
+                  SELMA UB
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://snpmb.id/jadwal-penting"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-white underline hover:text-gold"
+                >
+                  Jadwal resmi SNPMB 2027
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
       </div>
     </footer>
   );
