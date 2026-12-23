@@ -16,7 +16,7 @@ export default function HomePage() {
   return (
     <>
       {/* Hero Section */}
-      <section className="bg-sky-hero text-navy overflow-hidden">
+      <section className="bg-sky-hero bg-tex-dots text-navy overflow-hidden">
         <div className="max-w-[1120px] mx-auto px-4 pt-6 pb-8 sm:px-6 sm:pt-10 md:px-10 lg:px-12 grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
           <div className="md:col-span-7">
             <span className="font-hand text-sm sm:text-base text-navy inline-block mb-2">
@@ -243,7 +243,7 @@ export default function HomePage() {
               ☆ Langkah 1: Tentukan Jurusan Incaranmu
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-              <div className="bg-mint border-2 border-navy rounded-2xl p-5 shadow-[4px_4px_0_#102a43] md:-rotate-1 hover:rotate-0 transition-transform">
+              <div className="card-brutal bg-mint rounded-2xl p-5 md:-rotate-1 hover:rotate-0">
                 <span className="font-hand text-sm text-navy block">Pertama</span>
                 <h3 className="mt-1 mb-2 text-navy font-extrabold text-lg">
                   Saring per Fakultas &amp; Kuota
@@ -256,7 +256,7 @@ export default function HomePage() {
                 </Link>
               </div>
 
-              <div className="bg-pink-soft border-2 border-navy rounded-2xl p-5 shadow-[4px_4px_0_#102a43] md:rotate-1 hover:rotate-0 transition-transform">
+              <div className="card-brutal bg-pink-soft rounded-2xl p-5 md:rotate-1 hover:rotate-0">
                 <span className="font-hand text-sm text-navy block">Kedua</span>
                 <h3 className="mt-1 mb-2 text-navy font-extrabold text-lg">
                   Cek Rentang UKT
@@ -269,7 +269,7 @@ export default function HomePage() {
                 </Link>
               </div>
 
-              <div className="bg-lavender border-2 border-navy rounded-2xl p-5 shadow-[4px_4px_0_#102a43] md:-rotate-1 hover:rotate-0 transition-transform">
+              <div className="card-brutal bg-lavender rounded-2xl p-5 md:-rotate-1 hover:rotate-0">
                 <span className="font-hand text-sm text-navy block">Jangan lupa</span>
                 <h3 className="mt-1 mb-2 text-navy font-extrabold text-lg">
                   Cek Syarat Khusus Prodi
@@ -325,7 +325,7 @@ export default function HomePage() {
               ].map((door) => (
                 <article
                   key={door.href}
-                  className={`${door.bg} border-2 border-navy rounded-t-[180px] rounded-b-2xl px-6 pt-12 pb-7 text-center shadow-[4px_4px_0_#102a43] hover:-translate-y-1.5 transition-transform flex flex-col justify-between items-center`}
+                  className={`card-brutal ${door.bg} rounded-t-[180px] rounded-b-2xl px-6 pt-12 pb-7 text-center flex flex-col justify-between items-center`}
                 >
                   <div>
                     <span className="font-hand text-sm text-navy block">{door.eyebrow}</span>
@@ -351,7 +351,7 @@ export default function HomePage() {
               Langkah 3: Catat Tanggal Pentingnya
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-              <div className="bg-white border-2 border-navy rounded-2xl p-5 shadow-[4px_4px_0_#102a43] text-sm space-y-3">
+              <div className="card-brutal bg-white rounded-2xl p-5 text-sm space-y-3">
                 <span className="inline-block bg-coral text-navy border border-navy rounded-full px-3 py-0.5 text-xs font-extrabold">
                   SNBP 2027
                 </span>
@@ -360,7 +360,7 @@ export default function HomePage() {
                 <p className="m-0"><b>30 Maret 2027</b><br />Pengumuman SNBP</p>
               </div>
 
-              <div className="bg-white border-2 border-navy rounded-2xl p-5 shadow-[4px_4px_0_#102a43] text-sm space-y-3">
+              <div className="card-brutal bg-white rounded-2xl p-5 text-sm space-y-3">
                 <span className="inline-block bg-sky-hero text-navy border border-navy rounded-full px-3 py-0.5 text-xs font-extrabold">
                   UTBK-SNBT 2027
                 </span>
@@ -369,7 +369,7 @@ export default function HomePage() {
                 <p className="m-0"><b>1 Juni 2027</b><br />Pengumuman SNBT</p>
               </div>
 
-              <div className="bg-white border-2 border-dashed border-navy rounded-2xl p-5 text-sm space-y-3">
+              <div className="bg-white border-2 border-dashed border-navy rounded-2xl p-5 text-sm space-y-3 shadow-[4px_4px_0_#ffd447,0_10px_20px_-6px_rgba(16,42,67,0.12)] hover:-translate-y-1 transition-transform">
                 <span className="inline-block bg-gold text-navy border border-navy rounded-full px-3 py-0.5 text-xs font-extrabold">
                   SMUB (perkiraan dari 2026)
                 </span>
@@ -396,7 +396,7 @@ export default function HomePage() {
       <AlumniSection />
 
       {/* FAQ Section */}
-      <section className="bg-lavender border-y-2 border-navy py-12 px-4 sm:px-6 md:px-10">
+      <section className="bg-lavender bg-tex-diagonal border-y-2 border-navy py-12 px-4 sm:px-6 md:px-10">
         <div className="max-w-[1120px] mx-auto">
           <div className="text-center mb-7">
             <span className="font-hand text-sm sm:text-base text-navy block">
@@ -412,7 +412,7 @@ export default function HomePage() {
 
       {/* Bottom CTA Banner */}
       <section className="max-w-[1120px] mx-auto px-4 pt-12 pb-2 sm:px-6 md:px-10">
-        <div className="bg-coral border-2 border-navy rounded-2xl p-6 sm:p-8 shadow-[6px_6px_0_#102a43] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <div className="card-brutal bg-coral bg-tex-dots rounded-2xl p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
           <div>
             <h2 className="m-0 text-navy font-black text-xl sm:text-2xl md:text-3xl leading-tight">
               Sudah siap? Ayo mulai dari tanggal pertama.

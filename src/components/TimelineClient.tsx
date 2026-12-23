@@ -162,7 +162,7 @@ export function TimelineClient() {
 
   return (
     <>
-      <section className="bg-sky-hero border-b-2 border-navy px-4 pt-4 pb-6 sm:px-6 sm:pt-5 sm:pb-7 md:px-10 md:pt-6 md:pb-8 lg:px-12">
+      <section className="bg-sky-hero bg-tex-dots border-b-2 border-navy shadow-[0_4px_14px_rgba(16,42,67,0.08)] px-4 pt-4 pb-6 sm:px-6 sm:pt-5 sm:pb-7 md:px-10 md:pt-6 md:pb-8 lg:px-12">
         <div className="max-w-[1120px] mx-auto">
           <Link href="/" className="inline-block text-xs sm:text-sm font-bold underline mb-2 hover:opacity-80">
             ← Kembali ke Beranda
@@ -206,7 +206,7 @@ export function TimelineClient() {
             return (
               <Reveal key={`${event.time}-${event.title}`} delayMs={Math.min(idx * 30, 180)}>
                 <div
-                  className={`bg-white border-2 border-navy rounded-2xl p-4 sm:p-5 transition-transform hover:-translate-y-0.5 ${
+                  className={`bg-white border-2 border-navy rounded-2xl p-4 sm:p-5 transition-all duration-200 hover:-translate-x-0.5 hover:-translate-y-1 ${
                     event.estimated ? "border-dashed" : ""
                   } ${CARD_SHADOW[event.badge]} ${
                     isRight ? "md:w-[76%] md:ml-auto" : "md:w-[76%] md:mr-auto"

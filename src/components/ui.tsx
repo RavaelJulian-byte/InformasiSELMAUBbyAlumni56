@@ -32,7 +32,7 @@ export function PageHead({
           : "bg-sky-hero";
 
   return (
-    <section className={`${bg} border-b-2 border-navy px-4 pt-4 pb-6 sm:px-6 sm:pt-5 sm:pb-7 md:px-10 md:pt-6 md:pb-8 lg:px-12`}>
+    <section className={`${bg} bg-tex-dots border-b-2 border-navy shadow-[0_4px_14px_rgba(16,42,67,0.08)] px-4 pt-4 pb-6 sm:px-6 sm:pt-5 sm:pb-7 md:px-10 md:pt-6 md:pb-8 lg:px-12`}>
       <div className="max-w-[1120px] mx-auto">
         <Link href={backHref} className="inline-block text-xs sm:text-sm font-bold underline mb-2 hover:opacity-80">
           ← {backLabel}
@@ -60,7 +60,7 @@ export function Notice({
 }) {
   return (
     <div
-      className={`bg-pink-soft border-2 border-navy rounded-2xl px-4 py-3.5 sm:px-5 sm:py-4 text-sm sm:text-base shadow-[3px_3px_0_#102a43] ${className}`}
+      className={`bg-pink-soft bg-tex-dots border-2 border-navy rounded-2xl px-4 py-3.5 sm:px-5 sm:py-4 text-sm sm:text-base shadow-[inset_0_2px_0_rgba(255,255,255,0.6),4px_4px_0_#102a43,0_10px_20px_-6px_rgba(16,42,67,0.14)] ${className}`}
     >
       <span className="font-hand text-sm sm:text-base font-bold block mb-1">{title}</span>
       <div>{children}</div>
@@ -78,7 +78,7 @@ export function RefsBox({
   children?: ReactNode;
 }) {
   return (
-    <div className="bg-white border-2 border-navy p-4 sm:p-5 rounded-2xl text-xs sm:text-sm md:text-[0.92rem] mt-6 shadow-[3px_3px_0_#102a43]">
+    <div className="bg-white border-2 border-navy p-4 sm:p-5 rounded-2xl text-xs sm:text-sm md:text-[0.92rem] mt-6 shadow-[inset_0_2px_0_rgba(255,255,255,0.8),4px_4px_0_#102a43,0_10px_20px_-6px_rgba(16,42,67,0.12)]">
       <b>{title}</b>
       <ul className="list-disc pl-5 mt-2 mb-0 space-y-1.5">
         {items.map((item) => (
@@ -105,7 +105,7 @@ export function Footer({
   note?: string;
 }) {
   return (
-    <footer className="bg-navy text-white px-4 pt-10 pb-24 sm:px-6 sm:py-10 md:py-12 mt-10">
+    <footer className="bg-navy bg-tex-dark text-white px-4 pt-10 pb-24 sm:px-6 sm:py-10 md:py-12 mt-10 border-t-2 border-navy shadow-[0_-6px_20px_rgba(16,42,67,0.12)]">
       <div className="max-w-[1120px] mx-auto">
         <p className="font-hand text-lg sm:text-xl text-white m-0 mb-2">
           Semangat, sampai bertemu di Malang!

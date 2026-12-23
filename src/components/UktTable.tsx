@@ -140,7 +140,7 @@ export function UktTable() {
         )}
       </div>
 
-      <div className="overflow-x-auto rounded-2xl border-2 border-navy bg-white shadow-[4px_4px_0_#102a43]">
+      <div className="overflow-x-auto rounded-2xl border-2 border-navy bg-white shadow-[inset_0_2px_0_rgba(255,255,255,0.8),6px_6px_0_#102a43,0_14px_28px_-6px_rgba(16,42,67,0.16)]">
         <table className="w-full border-collapse text-xs sm:text-sm md:text-base">
           <caption className="sr-only">
             Uang Kuliah Tunggal program studi Universitas Brawijaya
@@ -185,7 +185,7 @@ export function UktTable() {
                 return (
                   <tr
                     key={`${item.jenjang}-${item.fakultas}-${item.prodi}`}
-                    className="border-b border-navy/15 last:border-b-0 even:bg-[#f4f8fc] hover:bg-gold/20 transition-colors"
+                    className="table-row-hover border-b border-navy/15 last:border-b-0 even:bg-[#f4f8fc]"
                   >
                     <td className="px-3.5 py-2.5 font-semibold">
                       <a

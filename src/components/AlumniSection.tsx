@@ -34,7 +34,7 @@ function AlumniCard({
 }) {
   return (
     <article
-      className={`bg-[linear-gradient(170deg,#dff3ff_0%,#fae6f3_55%,#e8dcff_100%)] border-2 border-navy rounded-2xl shadow-[3px_3px_0_#102a43] hover:-translate-y-1 transition-transform flex flex-col text-center ${className}`}
+      className={`card-brutal bg-[linear-gradient(170deg,#dff3ff_0%,#fae6f3_55%,#e8dcff_100%)] rounded-2xl flex flex-col text-center ${className}`}
     >
       <div className="aspect-[4/4.3] rounded-xl bg-[#dce5ef] border border-navy/20 flex items-end justify-center overflow-hidden mb-2.5">
         {alumni.foto ? (
@@ -130,7 +130,7 @@ export function AlumniSection() {
   return (
     <section
       aria-labelledby="alumni-heading"
-      className="relative bg-[#eef5fb] border-y-2 border-navy py-12 overflow-hidden"
+      className="relative bg-[#eef5fb] bg-tex-dots border-y-2 border-navy py-12 overflow-hidden shadow-[inset_0_4px_12px_rgba(16,42,67,0.05)]"
     >
       {/* Decorative stickers on lg+ */}
       <svg
