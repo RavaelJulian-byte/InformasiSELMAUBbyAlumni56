@@ -66,7 +66,10 @@ function AlumniCard({
         >
           {alumni.whatsapp && (
             <a
-              href={`https://wa.me/${alumni.whatsapp.replace(/\D/g, "")}`}
+              href={`https://wa.me/${(() => {
+                const d = alumni.whatsapp.replace(/\D/g, "");
+                return d.startsWith("0") ? `62${d.slice(1)}` : d;
+              })()}`}
               target="_blank"
               rel="noopener noreferrer"
               className="block font-medium hover:underline break-all"
@@ -132,11 +135,11 @@ export function AlumniSection() {
       aria-labelledby="alumni-heading"
       className="relative bg-[#eef5fb] bg-tex-dots border-y-2 border-navy py-12 overflow-hidden shadow-[inset_0_4px_12px_rgba(16,42,67,0.05)]"
     >
-      {/* Decorative stickers on lg+ */}
+      {/* Decorative stickers on xl+ so they sit cleanly in outer margins */}
       <svg
         aria-hidden="true"
         viewBox="0 0 48 48"
-        className="hidden lg:block w-10 absolute top-14 left-4 -rotate-6 pointer-events-none"
+        className="hidden xl:block w-10 absolute top-14 left-4 -rotate-6 pointer-events-none"
       >
         <rect x="4" y="4" width="40" height="40" rx="6" fill="white" stroke="#102a43" strokeWidth="2.5" />
         {[14, 24, 34].map((x) =>
@@ -149,7 +152,7 @@ export function AlumniSection() {
       <svg
         aria-hidden="true"
         viewBox="0 0 56 44"
-        className="hidden lg:block w-12 absolute top-12 right-4 rotate-6 pointer-events-none"
+        className="hidden xl:block w-12 absolute top-12 right-4 rotate-6 pointer-events-none"
       >
         <rect x="3" y="4" width="50" height="36" rx="5" fill="white" stroke="#102a43" strokeWidth="2.5" />
         <line x1="3" y1="14" x2="53" y2="14" stroke="#102a43" strokeWidth="2" />
@@ -159,7 +162,7 @@ export function AlumniSection() {
       <svg
         aria-hidden="true"
         viewBox="0 0 44 48"
-        className="hidden lg:block w-10 absolute bottom-20 left-4 -rotate-12 pointer-events-none"
+        className="hidden xl:block w-10 absolute bottom-20 left-4 -rotate-12 pointer-events-none"
       >
         <path
           d="M22 12 C12 10, 6 18, 8 29 C10 40, 17 44, 22 42 C27 44, 34 40, 36 29 C38 18, 32 10, 22 12 Z"
@@ -173,7 +176,7 @@ export function AlumniSection() {
       <svg
         aria-hidden="true"
         viewBox="0 0 56 40"
-        className="hidden lg:block w-12 absolute bottom-20 right-4 rotate-12 pointer-events-none"
+        className="hidden xl:block w-12 absolute bottom-20 right-4 rotate-12 pointer-events-none"
       >
         <polygon points="28,4 54,16 28,28 2,16" fill="#102a43" />
         <path d="M14 22 v10 c0 4 28 4 28 0 v-10" fill="#102a43" />

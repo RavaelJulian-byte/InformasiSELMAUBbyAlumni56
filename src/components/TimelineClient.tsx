@@ -183,8 +183,8 @@ export function TimelineClient() {
                   type="button"
                   aria-pressed={active}
                   onClick={() => setFilter(tab)}
-                  className={`px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold border-2 border-navy cursor-pointer transition-colors ${
-                    active ? "bg-navy text-white" : "bg-white text-navy hover:bg-cream"
+                  className={`btn-3d px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold border-2 border-navy cursor-pointer transition-colors ${
+                    active ? "bg-navy text-white shadow-[2px_2px_0_#ffd447]" : "bg-white text-navy shadow-[2px_2px_0_#102a43] hover:bg-cream"
                   }`}
                 >
                   {tab}

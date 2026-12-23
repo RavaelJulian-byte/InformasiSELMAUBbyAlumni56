@@ -446,7 +446,7 @@ export default function HomePage() {
           <svg
             aria-hidden="true"
             viewBox="0 0 84 42"
-            className="w-16 hidden lg:block absolute -top-2 left-[42%] animate-float pointer-events-none"
+            className="w-16 hidden lg:block absolute top-3 right-[24%] animate-float pointer-events-none"
             style={{ animationDelay: "0.5s" }}
           >
             <path

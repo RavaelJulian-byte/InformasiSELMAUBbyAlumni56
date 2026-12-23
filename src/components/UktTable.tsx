@@ -133,7 +133,7 @@ export function UktTable() {
               setDegree("");
               setGroupValue("range");
             }}
-            className="px-3 py-1 rounded-full text-xs font-bold border-2 border-navy bg-pink-soft text-navy cursor-pointer hover:opacity-90"
+            className="btn-3d px-3 py-1 rounded-full text-xs font-bold border-2 border-navy bg-pink-soft text-navy shadow-[2px_2px_0_#102a43] cursor-pointer hover:opacity-90"
           >
             Reset filter
           </button>

@@ -169,8 +169,8 @@ export function QuotaTable() {
                 type="button"
                 aria-pressed={active}
                 onClick={() => setDegree(btn.value)}
-                className={`px-4 py-1 rounded-full text-xs sm:text-sm font-bold border-2 border-navy cursor-pointer transition-colors ${
-                  active ? "bg-navy text-white" : "bg-white text-navy hover:bg-gold/30"
+                className={`btn-3d px-4 py-1 rounded-full text-xs sm:text-sm font-bold border-2 border-navy cursor-pointer transition-colors ${
+                  active ? "bg-navy text-white shadow-[2px_2px_0_#f78c6b]" : "bg-white text-navy shadow-[2px_2px_0_#102a43] hover:bg-gold/30"
                 }`}
               >
                 {btn.label}
@@ -187,7 +187,7 @@ export function QuotaTable() {
                 setPath("all");
                 setSortBy("desc");
               }}
-              className="px-3 py-1 rounded-full text-xs font-bold border-2 border-navy bg-pink-soft text-navy cursor-pointer hover:opacity-90"
+              className="btn-3d px-3 py-1 rounded-full text-xs font-bold border-2 border-navy bg-pink-soft text-navy shadow-[2px_2px_0_#102a43] cursor-pointer hover:opacity-90"
             >
               Reset filter
             </button>
