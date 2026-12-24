@@ -1,11 +1,13 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useMemo, useState } from "react";
-import { EmptySearchLottie } from "@/components/Effects";
 import quota from "@/data/ub-quota.json";
 import { uktQueryFor } from "@/lib/prodi";
+
+const EmptySearchLottie = dynamic(() => import("@/components/EmptySearchLottie"), { ssr: false });
 
 type PathFilter = "all" | "snbp" | "snbt" | "smub";
 type SortBy = "desc" | "asc" | "name";

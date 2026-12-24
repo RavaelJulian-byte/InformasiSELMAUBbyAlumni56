@@ -1,11 +1,13 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useMemo, useState } from "react";
-import { EmptySearchLottie } from "@/components/Effects";
 import { uktData } from "@/data/ukt";
 import { quotaQueryFor } from "@/lib/prodi";
+
+const EmptySearchLottie = dynamic(() => import("@/components/EmptySearchLottie"), { ssr: false });
 
 function formatRupiah(value: number | null | undefined): string {
   if (value === null || value === undefined) return "Belum tersedia";

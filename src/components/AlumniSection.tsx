@@ -1,12 +1,15 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { Autoplay, FreeMode } from "swiper/modules";
 import { Swiper, SwiperSlide } from "swiper/react";
 import "swiper/css";
-import { CountUpNumber, EmptySearchLottie } from "@/components/Effects";
+import { CountUpNumber } from "@/components/Effects";
 import rawAlumniData from "@/data/alumni.json";
+
+const EmptySearchLottie = dynamic(() => import("@/components/EmptySearchLottie"), { ssr: false });
 
 export interface AlumniItem {
   id?: string | number;

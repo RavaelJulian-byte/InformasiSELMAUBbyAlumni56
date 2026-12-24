@@ -1,10 +1,13 @@
 "use client";
 
 import { AnimatePresence, motion } from "motion/react";
+import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { alumniData, waHref } from "@/components/AlumniSection";
-import { CountUpNumber, EmptySearchLottie, TiltCard } from "@/components/Effects";
+import { CountUpNumber, TiltCard } from "@/components/Effects";
+
+const EmptySearchLottie = dynamic(() => import("@/components/EmptySearchLottie"), { ssr: false });
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
 

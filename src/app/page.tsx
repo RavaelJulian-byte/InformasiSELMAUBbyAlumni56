@@ -1,10 +1,16 @@
 import type { Metadata } from "next";
+import dynamic from "next/dynamic";
 import Link from "next/link";
-import { AlumniSection } from "@/components/AlumniSection";
 import { TiltCard } from "@/components/Effects";
 import { CountdownCard, FaqAccordion } from "@/components/HomeInteractive";
-import { NgawiToUbScene } from "@/components/NgawiToUbScene";
 import { Footer } from "@/components/ui";
+
+const NgawiToUbScene = dynamic(() =>
+  import("@/components/NgawiToUbScene").then((m) => m.NgawiToUbScene)
+);
+const AlumniSection = dynamic(() =>
+  import("@/components/AlumniSection").then((m) => m.AlumniSection)
+);
 
 export const metadata: Metadata = {
   title: "Beranda",
