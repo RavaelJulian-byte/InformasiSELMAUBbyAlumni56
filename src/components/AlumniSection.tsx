@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useMemo, useState } from "react";
 import rawAlumniData from "@/data/alumni.json";
 
@@ -13,11 +14,16 @@ export interface AlumniItem {
   foto?: string;
 }
 
-const alumniData = (rawAlumniData as AlumniItem[]).filter(
+export const alumniData = (rawAlumniData as AlumniItem[]).filter(
   (a) => a && a.nama && !a.nama.startsWith("Nama alumni ") && a.jurusan !== "[Jurusan]"
 );
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
+
+export function waHref(whatsapp: string) {
+  const d = whatsapp.replace(/\D/g, "");
+  return `https://wa.me/${d.startsWith("0") ? `62${d.slice(1)}` : d}`;
+}
 
 function AlumniCard({
   alumni,
@@ -66,10 +72,7 @@ function AlumniCard({
         >
           {alumni.whatsapp && (
             <a
-              href={`https://wa.me/${(() => {
-                const d = alumni.whatsapp.replace(/\D/g, "");
-                return d.startsWith("0") ? `62${d.slice(1)}` : d;
-              })()}`}
+              href={waHref(alumni.whatsapp)}
               target="_blank"
               rel="noopener noreferrer"
               className="block font-medium hover:underline break-all"
@@ -267,9 +270,17 @@ export function AlumniSection() {
         </div>
       )}
 
-      <p className="mt-6 mb-0 text-center text-xs sm:text-sm font-semibold text-navy px-4">
-        {isSearching ? `${filtered.length} dari ${alumniData.length} alumni` : `${alumniData.length} alumni`}
-      </p>
+      <div className="mt-6 flex flex-wrap items-center justify-center gap-3 px-4">
+        <p className="m-0 text-xs sm:text-sm font-semibold text-navy">
+          {isSearching ? `${filtered.length} dari ${alumniData.length} alumni` : `${alumniData.length} alumni`}
+        </p>
+        <Link
+          href="/alumni"
+          className="btn-3d inline-block bg-white text-navy border-2 border-navy px-4 py-1.5 rounded-full no-underline font-bold text-xs sm:text-sm shadow-[2px_2px_0_#102a43]"
+        >
+          Lihat semua alumni →
+        </Link>
+      </div>
     </section>
   );
 }

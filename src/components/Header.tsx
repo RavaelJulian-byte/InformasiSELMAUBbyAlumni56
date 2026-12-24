@@ -9,6 +9,7 @@ const desktopNav = [
   { href: "/mandiri", label: "Jalur Seleksi" },
   { href: "/kuota", label: "Daya Tampung" },
   { href: "/ukt", label: "UKT" },
+  { href: "/alumni", label: "Alumni" },
 ];
 
 const mobileNav = [
@@ -17,6 +18,7 @@ const mobileNav = [
   { href: "/mandiri", label: "Jalur" },
   { href: "/kuota", label: "Kuota" },
   { href: "/ukt", label: "UKT" },
+  { href: "/alumni", label: "Alumni" },
 ];
 
 export function Header() {
@@ -29,6 +31,7 @@ export function Header() {
     }
     if (href === "/kuota") return pathname === "/kuota";
     if (href === "/ukt") return pathname === "/ukt";
+    if (href === "/alumni") return pathname === "/alumni";
     return pathname === href;
   };
 
@@ -37,9 +40,11 @@ export function Header() {
       ? "bg-gold"
       : pathname === "/ukt"
         ? "bg-pink-soft"
-        : pathname === "/" || pathname === "/timeline"
-          ? "bg-sky-hero"
-          : "bg-cream border-b-2 border-navy";
+        : pathname === "/alumni"
+          ? "bg-[linear-gradient(90deg,#cce7ff_0%,#e2d9ff_60%,#f8d5ee_100%)]"
+          : pathname === "/" || pathname === "/timeline"
+            ? "bg-sky-hero"
+            : "bg-cream border-b-2 border-navy";
 
   return (
     <>
@@ -98,7 +103,7 @@ export function Header() {
               key={item.href}
               href={item.href}
               aria-current={active ? "page" : undefined}
-              className={`px-2.5 py-1.5 rounded-full text-[11px] font-bold no-underline transition-colors ${
+              className={`px-2 py-1.5 rounded-full text-[11px] font-bold no-underline transition-colors ${
                 active ? "bg-gold text-navy border-2 border-navy" : "text-navy"
               }`}
             >
