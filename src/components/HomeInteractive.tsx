@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import { CountUpNumber, TiltCard, fireConfetti } from "@/components/Effects";
 
 const MILESTONES = [
   {
@@ -106,28 +107,39 @@ export function CountdownCard() {
         <line x1="33" y1="28" x2="68" y2="6" stroke="#102a43" strokeWidth="2.5" />
       </svg>
 
-      <div className="bg-gold border-2 border-navy rounded-2xl p-5 sm:p-6 shadow-[6px_6px_0_#102a43] rotate-[1.5deg] hover:rotate-0 transition-transform duration-300">
-        <p className="text-xs sm:text-sm font-bold text-navy m-0">{milestone.title}</p>
-        {milestone.isLive ? (
-          <div className="text-3xl sm:text-4xl font-black text-navy leading-tight my-3">
-            Waktumu tampil!
-          </div>
-        ) : (
-          <>
-            <div className="text-5xl sm:text-6xl font-black text-navy leading-none my-2 tabular-nums">
-              {milestone.days}
-              <span className="sm:hidden text-2xl font-extrabold ml-2">hari lagi</span>
+      <TiltCard>
+        <div
+          onClick={() => fireConfetti()}
+          role="button"
+          tabIndex={0}
+          onKeyDown={(e) => {
+            if (e.key === "Enter" || e.key === " ") fireConfetti();
+          }}
+          title="Klik untuk merayakan!"
+          className="bg-gold border-2 border-navy rounded-2xl p-5 sm:p-6 shadow-[6px_6px_0_#102a43] rotate-[1.5deg] hover:rotate-0 transition-transform duration-300 cursor-pointer"
+        >
+          <p className="text-xs sm:text-sm font-bold text-navy m-0">{milestone.title}</p>
+          {milestone.isLive ? (
+            <div className="text-3xl sm:text-4xl font-black text-navy leading-tight my-3">
+              Waktumu tampil!
             </div>
-            <p className="hidden sm:block text-xl font-extrabold text-navy m-0 mb-3">
-              hari lagi
-            </p>
-          </>
-        )}
-        <div className="border-t-2 border-dashed border-navy/50 pt-3 mt-3 text-xs sm:text-sm text-navy">
-          <b className="block">{milestone.range}</b>
-          <span>{milestone.note}</span>
+          ) : (
+            <>
+              <div className="text-5xl sm:text-6xl font-black text-navy leading-none my-2 tabular-nums">
+                <CountUpNumber end={milestone.days} />
+                <span className="sm:hidden text-2xl font-extrabold ml-2">hari lagi</span>
+              </div>
+              <p className="hidden sm:block text-xl font-extrabold text-navy m-0 mb-3">
+                hari lagi
+              </p>
+            </>
+          )}
+          <div className="border-t-2 border-dashed border-navy/50 pt-3 mt-3 text-xs sm:text-sm text-navy">
+            <b className="block">{milestone.range}</b>
+            <span>{milestone.note}</span>
+          </div>
         </div>
-      </div>
+      </TiltCard>
     </div>
   );
 }

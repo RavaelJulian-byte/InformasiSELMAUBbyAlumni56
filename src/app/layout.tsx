@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import { AosInit } from "@/components/Effects";
 import { Header } from "@/components/Header";
+import { ReadingProgress } from "@/components/ReadingProgress";
 
 export const metadata: Metadata = {
   title: {
@@ -25,6 +27,8 @@ export default function RootLayout({
   return (
     <html lang="id">
       <body className="min-h-screen flex flex-col bg-paper text-ink antialiased">
+        <ReadingProgress />
+        <AosInit />
         <a
           href="#main"
           className="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:z-50 focus:bg-white focus:text-navy focus:px-3 focus:py-2 focus:rounded-md"

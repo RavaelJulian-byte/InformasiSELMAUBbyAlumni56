@@ -2,6 +2,10 @@
 
 import Link from "next/link";
 import { useMemo, useState } from "react";
+import { Autoplay, FreeMode } from "swiper/modules";
+import { Swiper, SwiperSlide } from "swiper/react";
+import "swiper/css";
+import { CountUpNumber, EmptySearchLottie } from "@/components/Effects";
 import rawAlumniData from "@/data/alumni.json";
 
 export interface AlumniItem {
@@ -107,12 +111,6 @@ export function AlumniSection() {
       `${a.nama} ${a.jurusan} ${a.fakultas}`.toLocaleLowerCase("id").includes(q)
     );
   }, [query]);
-
-  // Repeat list inside each marquee half when <= 6 items so even ultrawide viewports loop seamlessly.
-  const marqueeHalf = useMemo(
-    () => (alumniData.length > 0 && alumniData.length <= 6 ? [...alumniData, ...alumniData] : alumniData),
-    []
-  );
 
   const count = filtered.length;
   const containerClass =
@@ -225,33 +223,34 @@ export function AlumniSection() {
           </div>
         </div>
       ) : !isSearching && alumniData.length >= 2 ? (
-        <div className="w-full overflow-hidden py-2 sm:[mask-image:linear-gradient(to_right,transparent,black_4%,black_96%,transparent)]">
-          <div className="animate-alumni-marquee">
-            <div className="flex gap-4 sm:gap-5 pr-4 sm:pr-5">
-              {marqueeHalf.map((alumni, idx) => (
-                <AlumniCard
-                  key={`a-${alumni.id ?? alumni.nama}-${idx}`}
-                  alumni={alumni}
-                  className="w-[175px] sm:w-[195px] md:w-[210px] shrink-0 p-3"
-                />
-              ))}
-            </div>
-            <div className="flex gap-4 sm:gap-5 pr-4 sm:pr-5" aria-hidden="true">
-              {marqueeHalf.map((alumni, idx) => (
-                <AlumniCard
-                  key={`b-${alumni.id ?? alumni.nama}-${idx}`}
-                  alumni={alumni}
-                  className="w-[175px] sm:w-[195px] md:w-[210px] shrink-0 p-3"
-                />
-              ))}
-            </div>
-          </div>
+        <div className="w-full py-2 sm:[mask-image:linear-gradient(to_right,transparent,black_4%,black_96%,transparent)]">
+          <Swiper
+            modules={[Autoplay, FreeMode]}
+            slidesPerView="auto"
+            spaceBetween={18}
+            loop
+            freeMode={{ enabled: true, momentumBounce: false }}
+            speed={4500}
+            autoplay={{
+              delay: 0,
+              disableOnInteraction: false,
+              pauseOnMouseEnter: true,
+            }}
+            grabCursor
+            className="!px-4"
+          >
+            {alumniData.map((alumni, idx) => (
+              <SwiperSlide key={`slide-${alumni.id ?? alumni.nama}-${idx}`} className="!w-[185px] sm:!w-[205px] md:!w-[220px] py-2">
+                <AlumniCard alumni={alumni} className="p-3 h-full" />
+              </SwiperSlide>
+            ))}
+          </Swiper>
         </div>
       ) : (
         <div className="max-w-[1120px] mx-auto px-4 sm:px-6 md:px-10 relative z-10">
           {count === 0 ? (
-            <div className="bg-white border-2 border-navy rounded-2xl p-8 text-center text-sm text-muted">
-              Alumni tidak ditemukan. Coba kata kunci lain.
+            <div className="bg-white border-2 border-navy rounded-2xl p-6">
+              <EmptySearchLottie message="Alumni tidak ditemukan. Coba kata kunci lain." />
             </div>
           ) : (
             <div className={containerClass}>
@@ -272,7 +271,8 @@ export function AlumniSection() {
 
       <div className="mt-6 flex flex-wrap items-center justify-center gap-3 px-4">
         <p className="m-0 text-xs sm:text-sm font-semibold text-navy">
-          {isSearching ? `${filtered.length} dari ${alumniData.length} alumni` : `${alumniData.length} alumni`}
+          <CountUpNumber end={isSearching ? filtered.length : alumniData.length} />{" "}
+          {isSearching ? `dari ${alumniData.length} alumni` : "alumni"}
         </p>
         <Link
           href="/alumni"

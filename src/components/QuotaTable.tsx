@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useMemo, useState } from "react";
+import { EmptySearchLottie } from "@/components/Effects";
 import quota from "@/data/ub-quota.json";
 import { uktQueryFor } from "@/lib/prodi";
 
@@ -233,8 +234,8 @@ export function QuotaTable() {
           <tbody>
             {filtered.length === 0 ? (
               <tr>
-                <td colSpan={7} className="px-3.5 py-6 text-center text-muted">
-                  Program studi tidak ditemukan.
+                <td colSpan={7} className="px-3.5 py-4">
+                  <EmptySearchLottie message="Program studi tidak ditemukan." />
                 </td>
               </tr>
             ) : (

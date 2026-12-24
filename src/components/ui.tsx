@@ -38,9 +38,18 @@ export function PageHead({
           ← {backLabel}
         </Link>
         <span className="font-hand text-navy text-sm sm:text-base block">{eyebrow}</span>
-        <h1 className="mt-0.5 mb-0 text-navy font-extrabold leading-tight text-2xl sm:text-3xl md:text-4xl lg:text-[2.5rem]">
-          {title}
-        </h1>
+        <div className="relative inline-block">
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 24 24"
+            className="w-4 h-4 text-coral absolute -top-2 -right-5 animate-twinkle pointer-events-none"
+          >
+            <path d="M12 1l2.8 7.2L22 11l-7.2 2.8L12 21l-2.8-7.2L2 11l7.2-2.8z" fill="currentColor" stroke="#102a43" strokeWidth="1.5" />
+          </svg>
+          <h1 className="animate-title-up mt-0.5 mb-0 text-navy font-extrabold leading-tight text-2xl sm:text-3xl md:text-4xl lg:text-[2.5rem]">
+            {title}
+          </h1>
+        </div>
         <p className="mt-2 mb-0 max-w-[720px] text-sm sm:text-base text-navy/90">
           {description}
         </p>

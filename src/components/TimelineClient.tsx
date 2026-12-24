@@ -1,8 +1,8 @@
 "use client";
 
+import { AnimatePresence, motion } from "motion/react";
 import Link from "next/link";
 import { useState } from "react";
-import { Reveal } from "@/components/HomeInteractive";
 
 type TrackFilter = "Semua" | "SNBP" | "SNBT" | "Mandiri";
 
@@ -201,53 +201,62 @@ export function TimelineClient() {
 
       <main className="max-w-[920px] mx-auto px-4 py-8 sm:px-6 sm:py-10">
         <div className="space-y-5">
-          {visible.map((event, idx) => {
-            const isRight = idx % 2 === 1;
-            return (
-              <Reveal key={`${event.time}-${event.title}`} delayMs={Math.min(idx * 30, 180)}>
-                <div
-                  className={`bg-white border-2 border-navy rounded-2xl p-4 sm:p-5 transition-all duration-200 hover:-translate-x-0.5 hover:-translate-y-1 ${
-                    event.estimated ? "border-dashed" : ""
-                  } ${CARD_SHADOW[event.badge]} ${
-                    isRight ? "md:w-[76%] md:ml-auto" : "md:w-[76%] md:mr-auto"
-                  }`}
+          <AnimatePresence mode="popLayout">
+            {visible.map((event, idx) => {
+              const isRight = idx % 2 === 1;
+              return (
+                <motion.div
+                  layout
+                  key={`${event.time}-${event.title}`}
+                  initial={{ opacity: 0, y: 12 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, scale: 0.96 }}
+                  transition={{ duration: 0.22 }}
                 >
-                  <div className="flex flex-wrap items-center gap-2 mb-1.5">
-                    <span
-                      className={`inline-block rounded-full px-2.5 py-0.5 text-[11px] sm:text-xs font-extrabold ${
-                        BADGE_STYLE[event.badge]
-                      }`}
-                    >
-                      {event.badge}
-                    </span>
-                    <time className="text-xs sm:text-sm font-bold text-navy">{event.time}</time>
-                  </div>
-                  <h2 className="mt-1 mb-1 text-navy font-extrabold text-base sm:text-lg">
-                    {event.title}
-                  </h2>
-                  <p className="m-0 text-xs sm:text-sm text-muted">{event.description}</p>
-                  {event.link && (
-                    <div className="mt-2">
-                      {event.link.external ? (
-                        <a
-                          href={event.link.href}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="text-xs sm:text-sm font-bold underline"
-                        >
-                          {event.link.label} →
-                        </a>
-                      ) : (
-                        <Link href={event.link.href} className="text-xs sm:text-sm font-bold underline">
-                          {event.link.label} →
-                        </Link>
-                      )}
+                  <div
+                    className={`bg-white border-2 border-navy rounded-2xl p-4 sm:p-5 transition-all duration-200 hover:-translate-x-0.5 hover:-translate-y-1 ${
+                      event.estimated ? "border-dashed" : ""
+                    } ${CARD_SHADOW[event.badge]} ${
+                      isRight ? "md:w-[76%] md:ml-auto" : "md:w-[76%] md:mr-auto"
+                    }`}
+                  >
+                    <div className="flex flex-wrap items-center gap-2 mb-1.5">
+                      <span
+                        className={`inline-block rounded-full px-2.5 py-0.5 text-[11px] sm:text-xs font-extrabold ${
+                          BADGE_STYLE[event.badge]
+                        }`}
+                      >
+                        {event.badge}
+                      </span>
+                      <time className="text-xs sm:text-sm font-bold text-navy">{event.time}</time>
                     </div>
-                  )}
-                </div>
-              </Reveal>
-            );
-          })}
+                    <h2 className="mt-1 mb-1 text-navy font-extrabold text-base sm:text-lg">
+                      {event.title}
+                    </h2>
+                    <p className="m-0 text-xs sm:text-sm text-muted">{event.description}</p>
+                    {event.link && (
+                      <div className="mt-2">
+                        {event.link.external ? (
+                          <a
+                            href={event.link.href}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="text-xs sm:text-sm font-bold underline"
+                          >
+                            {event.link.label} →
+                          </a>
+                        ) : (
+                          <Link href={event.link.href} className="text-xs sm:text-sm font-bold underline">
+                            {event.link.label} →
+                          </Link>
+                        )}
+                      </div>
+                    )}
+                  </div>
+                </motion.div>
+              );
+            })}
+          </AnimatePresence>
         </div>
 
         <div className="text-center mt-12">

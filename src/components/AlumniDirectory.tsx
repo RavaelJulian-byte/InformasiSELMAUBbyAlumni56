@@ -1,8 +1,10 @@
 "use client";
 
+import { AnimatePresence, motion } from "motion/react";
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { alumniData, waHref } from "@/components/AlumniSection";
+import { CountUpNumber, EmptySearchLottie, TiltCard } from "@/components/Effects";
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
 
@@ -144,7 +146,7 @@ export function AlumniDirectory() {
             aria-live="polite"
             className="inline-block bg-navy text-white rounded-full px-5 py-1.5 text-xs sm:text-sm font-extrabold shadow-[3px_3px_0_#f78c6b]"
           >
-            {`${filtered.length} alumni`}
+            <CountUpNumber end={filtered.length} /> alumni
           </span>
 
           <div className="flex flex-wrap items-center justify-center gap-2">
@@ -178,19 +180,26 @@ export function AlumniDirectory() {
         </div>
 
         {filtered.length === 0 ? (
-          <div className="card-brutal bg-white rounded-2xl p-8 text-center text-sm text-muted max-w-[520px] mx-auto">
-            Alumni tidak ditemukan. Coba kata kunci atau fakultas lain.
+          <div className="card-brutal bg-white rounded-2xl p-6 max-w-[520px] mx-auto">
+            <EmptySearchLottie message="Alumni tidak ditemukan. Coba kata kunci atau fakultas lain." />
           </div>
         ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 sm:gap-5">
-            {filtered.map((alumni, idx) => {
-              const theme = WINDOW_THEMES[idx % WINDOW_THEMES.length];
-              const cardNo = `No. ${String(idx + 1).padStart(2, "0")}`;
-              return (
-                <article
-                  key={alumni.id ?? `${alumni.nama}-${idx}`}
-                  className="bg-white border-2 border-navy rounded-2xl overflow-hidden shadow-[inset_0_2px_0_rgba(255,255,255,0.8),4px_4px_0_#102a43,0_10px_22px_-6px_rgba(16,42,67,0.14)] hover:-translate-x-0.5 hover:-translate-y-1.5 hover:shadow-[7px_7px_0_#102a43,0_16px_28px_-6px_rgba(16,42,67,0.2)] transition-all duration-200 flex flex-col"
-                >
+          <motion.div layout className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 sm:gap-5">
+            <AnimatePresence mode="popLayout">
+              {filtered.map((alumni, idx) => {
+                const theme = WINDOW_THEMES[idx % WINDOW_THEMES.length];
+                const cardNo = `No. ${String(idx + 1).padStart(2, "0")}`;
+                return (
+                  <motion.div
+                    layout
+                    key={alumni.id ?? `${alumni.nama}-${idx}`}
+                    initial={{ opacity: 0, scale: 0.94 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    exit={{ opacity: 0, scale: 0.92 }}
+                    transition={{ duration: 0.2 }}
+                  >
+                    <TiltCard className="h-full">
+                      <article className="bg-white border-2 border-navy rounded-2xl overflow-hidden shadow-[inset_0_2px_0_rgba(255,255,255,0.8),4px_4px_0_#102a43,0_10px_22px_-6px_rgba(16,42,67,0.14)] hover:shadow-[7px_7px_0_#102a43,0_16px_28px_-6px_rgba(16,42,67,0.2)] transition-shadow duration-200 flex flex-col h-full">
                   {/* Retro OS Window Top Bar */}
                   <div className={`${theme.bar} border-b-2 border-navy px-3 py-1.5 flex items-center justify-between`}>
                     <div className="flex items-center gap-1" aria-hidden="true">
@@ -261,9 +270,12 @@ export function AlumniDirectory() {
                     </div>
                   </div>
                 </article>
-              );
-            })}
-          </div>
+                    </TiltCard>
+                  </motion.div>
+                );
+              })}
+            </AnimatePresence>
+          </motion.div>
         )}
       </main>
     </>

@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useMemo, useState } from "react";
+import { EmptySearchLottie } from "@/components/Effects";
 import { uktData } from "@/data/ukt";
 import { quotaQueryFor } from "@/lib/prodi";
 
@@ -170,8 +171,8 @@ export function UktTable() {
           <tbody>
             {filtered.length === 0 ? (
               <tr>
-                <td colSpan={6} className="px-3.5 py-6 text-center text-muted">
-                  Program studi tidak ditemukan.
+                <td colSpan={6} className="px-3.5 py-4">
+                  <EmptySearchLottie message="Program studi tidak ditemukan." />
                 </td>
               </tr>
             ) : (
