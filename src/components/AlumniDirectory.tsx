@@ -189,29 +189,27 @@ export function AlumniDirectory() {
         ) : (
           <motion.div layout className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 sm:gap-5">
             <AnimatePresence mode="popLayout">
-              {filtered.map((alumni, idx) => {
-                const theme = WINDOW_THEMES[idx % WINDOW_THEMES.length];
-                const cardNo = `No. ${String(idx + 1).padStart(2, "0")}`;
-                return (
-                  <motion.div
-                    layout
-                    key={alumni.id ?? `${alumni.nama}-${idx}`}
-                    initial={{ opacity: 0, scale: 0.94 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    exit={{ opacity: 0, scale: 0.92 }}
-                    transition={{ duration: 0.2 }}
-                  >
-                    <TiltCard className="h-full">
-                      <article className="bg-white border-2 border-navy rounded-2xl overflow-hidden shadow-[inset_0_2px_0_rgba(255,255,255,0.8),4px_4px_0_#102a43,0_10px_22px_-6px_rgba(16,42,67,0.14)] hover:shadow-[7px_7px_0_#102a43,0_16px_28px_-6px_rgba(16,42,67,0.2)] transition-shadow duration-200 flex flex-col h-full">
-                  {/* Retro OS Window Top Bar */}
-                  <div className={`${theme.bar} border-b-2 border-navy px-3 py-1.5 flex items-center justify-between`}>
-                    <div className="flex items-center gap-1" aria-hidden="true">
-                      <span className="w-2 h-2 rounded-full bg-coral border border-navy/40" />
-                      <span className="w-2 h-2 rounded-full bg-gold border border-navy/40" />
-                      <span className="w-2 h-2 rounded-full bg-mint border border-navy/40" />
-                    </div>
-                    <span className="text-[10px] font-extrabold text-navy">{cardNo}</span>
-                  </div>
+            {filtered.map((alumni, idx) => {
+              const theme = WINDOW_THEMES[idx % WINDOW_THEMES.length];
+              return (
+                <motion.div
+                  layout
+                  key={alumni.id ?? `${alumni.nama}-${idx}`}
+                  initial={{ opacity: 0, scale: 0.94 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.92 }}
+                  transition={{ duration: 0.2 }}
+                >
+                  <TiltCard className="h-full">
+                    <article className="alumni-hover-gradient border-2 border-navy rounded-2xl overflow-hidden shadow-[inset_0_2px_0_rgba(255,255,255,0.8),4px_4px_0_#102a43,0_10px_22px_-6px_rgba(16,42,67,0.14)] hover:shadow-[7px_7px_0_#102a43,0_16px_28px_-6px_rgba(16,42,67,0.2)] transition-shadow duration-200 flex flex-col h-full">
+                      {/* Retro OS Window Top Bar */}
+                      <div className={`${theme.bar} border-b-2 border-navy px-3 py-2 flex items-center`}>
+                        <div className="flex items-center gap-1" aria-hidden="true">
+                          <span className="w-2 h-2 rounded-full bg-coral border border-navy/40" />
+                          <span className="w-2 h-2 rounded-full bg-gold border border-navy/40" />
+                          <span className="w-2 h-2 rounded-full bg-mint border border-navy/40" />
+                        </div>
+                      </div>
 
                   {/* Card Body */}
                   <div className="p-3 flex flex-col flex-1 text-center">

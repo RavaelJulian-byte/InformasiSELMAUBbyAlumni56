@@ -62,6 +62,12 @@
   }
 }
 
+@keyframes gradientInfinity {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;
@@ -204,6 +210,24 @@
   animation: twinkle 2.4s ease-in-out infinite;
 }
 
+.alumni-hover-gradient {
+  background-color: #ffffff;
+  transition: box-shadow 220ms ease, transform 220ms ease;
+}
+
+.alumni-hover-gradient:hover {
+  background-image: linear-gradient(
+    125deg,
+    #ffffff 0%,
+    #e5f4ff 25%,
+    #f5e8ff 50%,
+    #ffe8f3 75%,
+    #e6faef 100%
+  );
+  background-size: 300% 300%;
+  animation: gradientInfinity 3.5s ease infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -215,6 +239,7 @@
   .animate-flag,
   .animate-title-up,
   .animate-twinkle,
+  .alumni-hover-gradient:hover,
   .bg-tex-checkered-animate {
     animation: none;
   }
