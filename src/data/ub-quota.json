@@ -1,0 +1,638 @@
+{
+  "academicYear": "2026/2027",
+  "lastSyncedAt": null,
+  "isRealTime": false,
+  "verificationNote": "Data awal disalin manual dari SELMA UB (SNBP/SNBT 2026, SMUB 2027) dan belum pernah disinkronkan otomatis. Verifikasi ulang ke SNPMB/SELMA UB sebelum mengambil keputusan.",
+  "programs": [
+    {
+      "prodi": "Ilmu Hukum",
+      "fakultas": "FH",
+      "snbp": 140,
+      "snbt": 210,
+      "smub": 332
+    },
+    {
+      "prodi": "Akuntansi",
+      "fakultas": "FEB",
+      "snbp": 97,
+      "snbt": 146,
+      "smub": 235
+    },
+    {
+      "prodi": "Ekonomi Islam",
+      "fakultas": "FEB",
+      "snbp": 31,
+      "snbt": 47,
+      "smub": 77
+    },
+    {
+      "prodi": "Ekonomi Pembangunan",
+      "fakultas": "FEB",
+      "snbp": 35,
+      "snbt": 53,
+      "smub": 87
+    },
+    {
+      "prodi": "Ekonomi, Keuangan dan Perbankan",
+      "fakultas": "FEB",
+      "snbp": 47,
+      "snbt": 71,
+      "smub": 117
+    },
+    {
+      "prodi": "Kewirausahaan",
+      "fakultas": "FEB",
+      "snbp": 21,
+      "snbt": 32,
+      "smub": 52
+    },
+    {
+      "prodi": "Manajemen",
+      "fakultas": "FEB",
+      "snbp": 75,
+      "snbt": 113,
+      "smub": 187
+    },
+    {
+      "prodi": "Administrasi Bisnis",
+      "fakultas": "FIA",
+      "snbp": 93,
+      "snbt": 140,
+      "smub": 232
+    },
+    {
+      "prodi": "Administrasi Pendidikan",
+      "fakultas": "FIA",
+      "snbp": 22,
+      "snbt": 33,
+      "smub": 55
+    },
+    {
+      "prodi": "Administrasi Publik",
+      "fakultas": "FIA",
+      "snbp": 82,
+      "snbt": 123,
+      "smub": 205
+    },
+    {
+      "prodi": "Ilmu Perpustakaan",
+      "fakultas": "FIA",
+      "snbp": 22,
+      "snbt": 33,
+      "smub": 55
+    },
+    {
+      "prodi": "Pariwisata",
+      "fakultas": "FIA",
+      "snbp": 33,
+      "snbt": 50,
+      "smub": 82
+    },
+    {
+      "prodi": "Perpajakan",
+      "fakultas": "FIA",
+      "snbp": 55,
+      "snbt": 83,
+      "smub": 137
+    },
+    {
+      "prodi": "Agribisnis",
+      "fakultas": "FP/FBIPK",
+      "snbp": 104,
+      "snbt": 156,
+      "smub": 260
+    },
+    {
+      "prodi": "Agribisnis (PSDKU Kediri)",
+      "fakultas": "FBIPK",
+      "snbp": 42,
+      "snbt": 56,
+      "smub": 42
+    },
+    {
+      "prodi": "Agroekoteknologi",
+      "fakultas": "FP/FBIPK",
+      "snbp": 179,
+      "snbt": 269,
+      "smub": 447
+    },
+    {
+      "prodi": "Agroekoteknologi (PSDKU Kediri)",
+      "fakultas": "FBIPK",
+      "snbp": 42,
+      "snbt": 56,
+      "smub": 42
+    },
+    {
+      "prodi": "Kehutanan",
+      "fakultas": "FBIPK",
+      "snbp": 20,
+      "snbt": 30,
+      "smub": 50
+    },
+    {
+      "prodi": "Industri Peternakan Cerdas",
+      "fakultas": "FAST",
+      "snbp": 24,
+      "snbt": 36,
+      "smub": 50
+    },
+    {
+      "prodi": "Peternakan",
+      "fakultas": "FAST",
+      "snbp": 159,
+      "snbt": 239,
+      "smub": 397
+    },
+    {
+      "prodi": "Peternakan (PSDKU Kediri)",
+      "fakultas": "FAST",
+      "snbp": 42,
+      "snbt": 56,
+      "smub": 42
+    },
+    {
+      "prodi": "Arsitektur",
+      "fakultas": "FT",
+      "snbp": 37,
+      "snbt": 56,
+      "smub": 92
+    },
+    {
+      "prodi": "Perencanaan Wilayah dan Kota",
+      "fakultas": "FT",
+      "snbp": 37,
+      "snbt": 56,
+      "smub": 92
+    },
+    {
+      "prodi": "Teknik Elektro",
+      "fakultas": "FT",
+      "snbp": 44,
+      "snbt": 66,
+      "smub": 110
+    },
+    {
+      "prodi": "Teknik Industri",
+      "fakultas": "FT",
+      "snbp": 44,
+      "snbt": 66,
+      "smub": 110
+    },
+    {
+      "prodi": "Teknik Kimia",
+      "fakultas": "FT",
+      "snbp": 30,
+      "snbt": 45,
+      "smub": 75
+    },
+    {
+      "prodi": "Teknik Mesin",
+      "fakultas": "FT",
+      "snbp": 44,
+      "snbt": 66,
+      "smub": 110
+    },
+    {
+      "prodi": "Teknik Pengairan",
+      "fakultas": "FT",
+      "snbp": 37,
+      "snbt": 56,
+      "smub": 92
+    },
+    {
+      "prodi": "Teknik Sipil",
+      "fakultas": "FT",
+      "snbp": 37,
+      "snbt": 56,
+      "smub": 90
+    },
+    {
+      "prodi": "Farmasi",
+      "fakultas": "FK",
+      "snbp": 36,
+      "snbt": 54,
+      "smub": 90
+    },
+    {
+      "prodi": "Kebidanan",
+      "fakultas": "FK",
+      "snbp": 32,
+      "snbt": 48,
+      "smub": 80
+    },
+    {
+      "prodi": "Kedokteran",
+      "fakultas": "FK",
+      "snbp": 64,
+      "snbt": 96,
+      "smub": 160
+    },
+    {
+      "prodi": "Agrobisnis Perikanan",
+      "fakultas": "FPIK",
+      "snbp": 36,
+      "snbt": 54,
+      "smub": 90
+    },
+    {
+      "prodi": "Akuakultur (PSDKU Kediri)",
+      "fakultas": "FPIK",
+      "snbp": 42,
+      "snbt": 56,
+      "smub": 42
+    },
+    {
+      "prodi": "Budidaya Perairan",
+      "fakultas": "FPIK",
+      "snbp": 36,
+      "snbt": 54,
+      "smub": 90
+    },
+    {
+      "prodi": "Ilmu Kelautan",
+      "fakultas": "FPIK",
+      "snbp": 36,
+      "snbt": 54,
+      "smub": 90
+    },
+    {
+      "prodi": "Manajemen Sumberdaya Perairan",
+      "fakultas": "FPIK",
+      "snbp": 36,
+      "snbt": 54,
+      "smub": 90
+    },
+    {
+      "prodi": "Pemanfaatan Sumberdaya Perikanan",
+      "fakultas": "FPIK",
+      "snbp": 40,
+      "snbt": 60,
+      "smub": 95
+    },
+    {
+      "prodi": "Sosial Ekonomi Perikanan (PSDKU Kediri)",
+      "fakultas": "FPIK",
+      "snbp": 42,
+      "snbt": 56,
+      "smub": 42
+    },
+    {
+      "prodi": "Teknologi Hasil Perikanan",
+      "fakultas": "FPIK",
+      "snbp": 40,
+      "snbt": 60,
+      "smub": 100
+    },
+    {
+      "prodi": "Bioinformatika",
+      "fakultas": "FSTEM",
+      "snbp": 14,
+      "snbt": 21,
+      "smub": 30
+    },
+    {
+      "prodi": "Biologi",
+      "fakultas": "FSTEM",
+      "snbp": 38,
+      "snbt": 56,
+      "smub": 92
+    },
+    {
+      "prodi": "Fisika",
+      "fakultas": "FSTEM",
+      "snbp": 22,
+      "snbt": 33,
+      "smub": 55
+    },
+    {
+      "prodi": "Ilmu Aktuaria",
+      "fakultas": "FSTEM",
+      "snbp": 20,
+      "snbt": 30,
+      "smub": 50
+    },
+    {
+      "prodi": "Instrumentasi",
+      "fakultas": "FSTEM",
+      "snbp": 23,
+      "snbt": 34,
+      "smub": 56
+    },
+    {
+      "prodi": "Kimia",
+      "fakultas": "FSTEM",
+      "snbp": 42,
+      "snbt": 63,
+      "smub": 105
+    },
+    {
+      "prodi": "Matematika",
+      "fakultas": "FSTEM",
+      "snbp": 40,
+      "snbt": 60,
+      "smub": 100
+    },
+    {
+      "prodi": "Sains Data",
+      "fakultas": "FSTEM",
+      "snbp": 14,
+      "snbt": 21,
+      "smub": 35
+    },
+    {
+      "prodi": "Statistika",
+      "fakultas": "FSTEM",
+      "snbp": 42,
+      "snbt": 63,
+      "smub": 105
+    },
+    {
+      "prodi": "Teknik Geofisika",
+      "fakultas": "FSTEM",
+      "snbp": 19,
+      "snbt": 29,
+      "smub": 47
+    },
+    {
+      "prodi": "Bioteknologi",
+      "fakultas": "FTAB",
+      "snbp": 36,
+      "snbt": 54,
+      "smub": 90
+    },
+    {
+      "prodi": "Teknik Industri Pertanian",
+      "fakultas": "FTAB",
+      "snbp": 70,
+      "snbt": 105,
+      "smub": 175
+    },
+    {
+      "prodi": "Teknik Lingkungan",
+      "fakultas": "FTAB",
+      "snbp": 40,
+      "snbt": 60,
+      "smub": 100
+    },
+    {
+      "prodi": "Teknik Pertanian dan Biosistem",
+      "fakultas": "FTAB",
+      "snbp": 33,
+      "snbt": 50,
+      "smub": 82
+    },
+    {
+      "prodi": "Teknik Bioproses",
+      "fakultas": "FTAB",
+      "snbp": 25,
+      "snbt": 38,
+      "smub": 62
+    },
+    {
+      "prodi": "Teknologi Pangan",
+      "fakultas": "FTAB",
+      "snbp": 50,
+      "snbt": 75,
+      "smub": 125
+    },
+    {
+      "prodi": "Hubungan Internasional",
+      "fakultas": "FISIP",
+      "snbp": 50,
+      "snbt": 75,
+      "smub": 125
+    },
+    {
+      "prodi": "Ilmu Komunikasi",
+      "fakultas": "FISIP",
+      "snbp": 56,
+      "snbt": 84,
+      "smub": 140
+    },
+    {
+      "prodi": "Ilmu Pemerintahan",
+      "fakultas": "FISIP",
+      "snbp": 36,
+      "snbt": 54,
+      "smub": 90
+    },
+    {
+      "prodi": "Ilmu Politik",
+      "fakultas": "FISIP",
+      "snbp": 36,
+      "snbt": 54,
+      "smub": 90
+    },
+    {
+      "prodi": "Psikologi",
+      "fakultas": "FISIP",
+      "snbp": 58,
+      "snbt": 87,
+      "smub": 145
+    },
+    {
+      "prodi": "Sosiologi",
+      "fakultas": "FISIP",
+      "snbp": 42,
+      "snbt": 63,
+      "smub": 105
+    },
+    {
+      "prodi": "Antropologi",
+      "fakultas": "FIB",
+      "snbp": 25,
+      "snbt": 37,
+      "smub": 57
+    },
+    {
+      "prodi": "Bahasa dan Sastra Prancis",
+      "fakultas": "FIB",
+      "snbp": 22,
+      "snbt": 33,
+      "smub": 55
+    },
+    {
+      "prodi": "Pendidikan Bahasa Inggris",
+      "fakultas": "FIB",
+      "snbp": 46,
+      "snbt": 69,
+      "smub": 112
+    },
+    {
+      "prodi": "Pendidikan Bahasa Jepang",
+      "fakultas": "FIB",
+      "snbp": 18,
+      "snbt": 27,
+      "smub": 45
+    },
+    {
+      "prodi": "Pendidikan Bahasa dan Sastra Indonesia",
+      "fakultas": "FIB",
+      "snbp": 30,
+      "snbt": 45,
+      "smub": 70
+    },
+    {
+      "prodi": "Sastra Cina",
+      "fakultas": "FIB",
+      "snbp": 26,
+      "snbt": 39,
+      "smub": 62
+    },
+    {
+      "prodi": "Sastra Inggris",
+      "fakultas": "FIB",
+      "snbp": 60,
+      "snbt": 90,
+      "smub": 145
+    },
+    {
+      "prodi": "Sastra Jepang",
+      "fakultas": "FIB",
+      "snbp": 40,
+      "snbt": 60,
+      "smub": 95
+    },
+    {
+      "prodi": "Seni Rupa Murni",
+      "fakultas": "FIB",
+      "snbp": 19,
+      "snbt": 26,
+      "smub": 30
+    },
+    {
+      "prodi": "Pendidikan Dokter Hewan",
+      "fakultas": "FKH",
+      "snbp": 48,
+      "snbt": 72,
+      "smub": 120
+    },
+    {
+      "prodi": "Pendidikan Dokter Gigi",
+      "fakultas": "FKG",
+      "snbp": 33,
+      "snbt": 50,
+      "smub": 82
+    },
+    {
+      "prodi": "Pendidikan Teknologi Informasi",
+      "fakultas": "FILKOM",
+      "snbp": 36,
+      "snbt": 54,
+      "smub": 90
+    },
+    {
+      "prodi": "Sistem Informasi",
+      "fakultas": "FILKOM",
+      "snbp": 56,
+      "snbt": 84,
+      "smub": 140
+    },
+    {
+      "prodi": "Teknik Informatika",
+      "fakultas": "FILKOM",
+      "snbp": 56,
+      "snbt": 84,
+      "smub": 140
+    },
+    {
+      "prodi": "Teknik Komputer",
+      "fakultas": "FILKOM",
+      "snbp": 40,
+      "snbt": 60,
+      "smub": 100
+    },
+    {
+      "prodi": "Teknologi Informasi",
+      "fakultas": "FILKOM",
+      "snbp": 40,
+      "snbt": 60,
+      "smub": 100
+    },
+    {
+      "prodi": "Ilmu Keperawatan",
+      "fakultas": "FIKES",
+      "snbp": 44,
+      "snbt": 66,
+      "smub": 110
+    },
+    {
+      "prodi": "Ilmu Gizi",
+      "fakultas": "FIKES",
+      "snbp": 36,
+      "snbt": 54,
+      "smub": 90
+    },
+    {
+      "prodi": "Administrasi Bisnis (D3)",
+      "fakultas": "Vokasi",
+      "snbp": 79,
+      "snbt": 110,
+      "smub": 126
+    },
+    {
+      "prodi": "Desain Grafis (D4)",
+      "fakultas": "Vokasi",
+      "snbp": 42,
+      "snbt": 63,
+      "smub": 105
+    },
+    {
+      "prodi": "Keuangan dan Perbankan (D3)",
+      "fakultas": "Vokasi",
+      "snbp": 75,
+      "snbt": 105,
+      "smub": 120
+    },
+    {
+      "prodi": "Manajemen Perhotelan (D4)",
+      "fakultas": "Vokasi",
+      "snbp": 58,
+      "snbt": 80,
+      "smub": 92
+    },
+    {
+      "prodi": "Teknologi Informasi (D3)",
+      "fakultas": "Vokasi",
+      "snbp": 78,
+      "snbt": 111,
+      "smub": 126
+    },
+    {
+      "prodi": "Rekayasa Perangkat Lunak (D4)",
+      "fakultas": "Vokasi",
+      "snbp": null,
+      "snbt": null,
+      "smub": 60
+    },
+    {
+      "prodi": "Penilaian Properti dan Bisnis (D4)",
+      "fakultas": "Vokasi",
+      "snbp": null,
+      "snbt": null,
+      "smub": 70
+    },
+    {
+      "prodi": "Perbankan dan Keuangan Digital (D4)",
+      "fakultas": "Vokasi",
+      "snbp": null,
+      "snbt": null,
+      "smub": 70
+    },
+    {
+      "prodi": "Bisnis Jasa Makanan (D4)",
+      "fakultas": "Vokasi",
+      "snbp": null,
+      "snbt": null,
+      "smub": 70
+    },
+    {
+      "prodi": "Pemasaran Digital (D4)",
+      "fakultas": "Vokasi",
+      "snbp": null,
+      "snbt": null,
+      "smub": 70
+    }
+  ]
+}

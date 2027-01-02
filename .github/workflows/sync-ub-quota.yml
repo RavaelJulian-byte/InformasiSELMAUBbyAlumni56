@@ -1,0 +1,41 @@
+name: Sinkronisasi Daya Tampung UB
+
+on:
+  schedule:
+    - cron: "0 1 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Sinkronisasi dari SELMA UB
+        run: node scripts/sync-ub-quota.mjs
+
+      - name: Commit & picu deploy jika data berubah
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet src/data/ub-quota.json; then
+            echo "Data tidak berubah."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/data/ub-quota.json
+          git commit -m "Sinkronisasi daya tampung UB"
+          git push origin HEAD:main
+          # push dengan GITHUB_TOKEN tidak memicu workflow lain, jadi deploy dipicu manual
+          gh workflow run deploy-pages.yml --ref main

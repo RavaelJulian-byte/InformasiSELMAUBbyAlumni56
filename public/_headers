@@ -1,0 +1,23 @@
+# Cache-Control rules for static hosts that support _headers (Cloudflare Pages, Netlify, etc.)
+# Note: GitHub Pages uses its own fixed CDN cache (max-age=600); ?v=<hash> handles cache busting there.
+
+/_next/static/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/alumni/*
+  Cache-Control: public, max-age=2592000, stale-while-revalidate=86400
+
+/video/*
+  Cache-Control: public, max-age=2592000, stale-while-revalidate=86400
+
+/sempurna.css
+  Cache-Control: public, max-age=86400, must-revalidate
+
+/sempurna.js
+  Cache-Control: public, max-age=86400, must-revalidate
+
+/*.html
+  Cache-Control: public, max-age=0, must-revalidate
+
+/
+  Cache-Control: public, max-age=0, must-revalidate

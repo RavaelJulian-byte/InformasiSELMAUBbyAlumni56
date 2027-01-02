@@ -1,0 +1,162 @@
+[
+    {
+        "id":  1,
+        "nama":  "Ravael Abel Julian Saputra",
+        "jurusan":  "S1 Teknik Informatika",
+        "fakultas":  "Fakultas Ilmu Komputer (FILKOM)",
+        "username":  "@ravaeljuln_",
+        "foto":  "/alumni/1.jpg"
+    },
+    {
+        "id":  2,
+        "nama":  "Farrel Putra Listyawan",
+        "jurusan":  "S1 Budidaya Perairan (Akuakultur)",
+        "fakultas":  "Fakultas Perikanan dan Ilmu Kelautan (FPIK)",
+        "username":  "@Farrellistyawan",
+        "foto":  "/alumni/2.jpg"
+    },
+    {
+        "id":  3,
+        "nama":  "Adrian Veri Vanza",
+        "jurusan":  "S1 Kedokteran",
+        "fakultas":  "Fakultas Kedokteran (FK)",
+        "username":  "@adrian_veri_vanza",
+        "foto":  "/alumni/3.jpg"
+    },
+    {
+        "id":  4,
+        "nama":  "Christian Hafiz Andreanto",
+        "jurusan":  "S1 Ilmu Administrasi Bisnis",
+        "fakultas":  "Fakultas Ilmu Administrasi (FIA)",
+        "username":  "@chrstian_andreanto",
+        "foto":  "/alumni/4.jpg"
+    },
+    {
+        "id":  5,
+        "nama":  "Arien Faridatun Ni\u0027mah",
+        "jurusan":  "S1 Teknologi Industri Pertanian",
+        "fakultas":  "Fakultas Teknologi Agroindustri dan Biosistem (FTAB)",
+        "username":  "@ariennfd",
+        "foto":  "/alumni/5.jpg"
+    },
+    {
+        "id":  6,
+        "nama":  "Afdhal Muhadzdzib",
+        "jurusan":  "D3 Administrasi Bisnis",
+        "fakultas":  "Fakultas Vokasi (FV)",
+        "username":  "@zin1sung",
+        "foto":  "/alumni/6.jpg"
+    },
+    {
+        "id":  7,
+        "nama":  "Annisa Rosdayanti",
+        "jurusan":  "S1 Statistika",
+        "fakultas":  "Fakultas Sains, Teknologi, dan Matematika (FSTeM)",
+        "username":  "@thisis_niszz",
+        "foto":  "/alumni/7.jpg"
+    },
+    {
+        "id":  8,
+        "nama":  "Rakha Adistya Agus Ardana",
+        "jurusan":  "S1 Teknologi Informasi",
+        "fakultas":  "Fakultas Ilmu Komputer (FILKOM)",
+        "username":  "@rakhaadistyaa",
+        "foto":  "/alumni/8.jpg"
+    },
+    {
+        "id":  9,
+        "nama":  "Bilqis Zalfa Aulia",
+        "jurusan":  "S1 Perpajakan",
+        "fakultas":  "Fakultas Ilmu Administrasi (FIA)",
+        "username":  "@fallyyz_",
+        "foto":  "/alumni/9.jpg"
+    },
+    {
+        "id":  10,
+        "nama":  "Khayla Kendra Pratista",
+        "jurusan":  "S1 Pariwisata",
+        "fakultas":  "Fakultas Ilmu Administrasi (FIA)",
+        "username":  "@khaendraa",
+        "foto":  "/alumni/10.jpg"
+    },
+    {
+        "id":  11,
+        "nama":  "Intan Putri Firasela",
+        "jurusan":  "S1 Teknik Industri",
+        "fakultas":  "Fakultas Teknik (FT)",
+        "username":  "@tanputry",
+        "foto":  "/alumni/11.jpg"
+    },
+    {
+        "id":  12,
+        "nama":  "Shafa Gamila Abdullah",
+        "jurusan":  "S1 Teknik Pengairan",
+        "fakultas":  "Fakultas Teknik (FT)",
+        "username":  "@gamilash._",
+        "foto":  "/alumni/12.jpg"
+    },
+    {
+        "id":  13,
+        "nama":  "Fadella Marita Yudi Putri",
+        "jurusan":  "S1 Akuntansi",
+        "fakultas":  "Fakultas Ekonomi dan Bisnis (FEB)",
+        "username":  "@mrtaaay",
+        "foto":  "/alumni/13.jpg"
+    },
+    {
+        "id":  14,
+        "nama":  "Nasyawa Balqis Aisyi",
+        "jurusan":  "S1 Pemanfaatan Sumberdaya Perikanan",
+        "fakultas":  "Fakultas Perikanan dan Ilmu Kelautan (FPIK)",
+        "username":  "@nsyw.balqis",
+        "foto":  "/alumni/14.jpg"
+    },
+    {
+        "id":  15,
+        "nama":  "Anisa Ari Nugraheni",
+        "jurusan":  "S1 Pendidikan Dokter Hewan",
+        "fakultas":  "Fakultas Kedokteran Hewan (FKH)",
+        "username":  "@anisa.arinn",
+        "foto":  "/alumni/15.jpg"
+    },
+    {
+        "id":  16,
+        "nama":  "Nabila Azahra Putri",
+        "jurusan":  "S1 Peternakan",
+        "fakultas":  "Fakultas Sains dan Teknologi Peternakan (FAST)",
+        "username":  "@nlbilaa",
+        "foto":  "/alumni/16.jpg"
+    },
+    {
+        "id":  17,
+        "nama":  "One Desipinky Prasasti",
+        "jurusan":  "S1 Pariwisata",
+        "fakultas":  "Fakultas Ilmu Administrasi (FIA)",
+        "username":  "@onedesipnky",
+        "foto":  "/alumni/17.jpg"
+    },
+    {
+        "id":  18,
+        "nama":  "Larissa Nerys Egafatika",
+        "jurusan":  "D3 Teknologi Informasi",
+        "fakultas":  "Fakultas Vokasi (FV)",
+        "username":  "",
+        "foto":  "/alumni/18.jpg"
+    },
+    {
+        "id":  19,
+        "nama":  "Shivana Khairunissa",
+        "jurusan":  "D3 Keuangan dan Perbankan",
+        "fakultas":  "Fakultas Vokasi (FV)",
+        "username":  "@shivvaana",
+        "foto":  "/alumni/19.jpg"
+    },
+    {
+        "id":  20,
+        "nama":  "Danastri Ayom Damastuti",
+        "jurusan":  "S1 Pemanfaatan Sumberdaya Perikanan",
+        "fakultas":  "Fakultas Perikanan dan Ilmu Kelautan (FPIK)",
+        "username":  "@danastriayom",
+        "foto":  "/alumni/20.jpg"
+    }
+]
